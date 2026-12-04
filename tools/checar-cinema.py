@@ -13,8 +13,8 @@ def rodar(nome, w, h):
         pg.goto("http://localhost:3000/", wait_until="networkidle")
         pg.wait_for_timeout(800)
         # centro de cada cena da capa
-        passo = pg.evaluate("() => (document.querySelector('.capa').offsetHeight - window.innerHeight) / 5")
-        for i in range(6):
+        passo = pg.evaluate("() => (document.querySelector('.capa').offsetHeight - window.innerHeight) / 3")
+        for i in range(3):
             pg.evaluate(f"window.scrollTo(0, {passo} * {i} + 40)")
             pg.wait_for_timeout(350)
             pg.screenshot(path=f"{OUT}/{nome}-cena{i + 1}.png")
