@@ -241,3 +241,41 @@ window.addEventListener("scroll", () => {
     linksMenu.forEach((link) => link.classList.remove("atual"));
   }
 }, { passive: true });
+
+// Painel de reserva
+const reserva = document.getElementById("reserva");
+const botoesReserva = Array.from(document.querySelectorAll("[data-abrir-reserva]"));
+const fecharReserva = document.querySelector("[data-fechar-reserva]");
+
+function abrirReserva() {
+  if (!reserva) return;
+  if (menuMobile) {
+    menuMobile.hidden = true;
+    menuMobile.classList.remove("aberto");
+  }
+  if (menuBotao) {
+    menuBotao.setAttribute("aria-expanded", "false");
+    menuBotao.setAttribute("aria-label", "Abrir menu");
+  }
+  if (typeof reserva.showModal === "function") reserva.showModal();
+  else reserva.setAttribute("open", "");
+  document.body.style.overflow = "hidden";
+}
+
+function fecharPainel() {
+  if (!reserva) return;
+  if (typeof reserva.close === "function") reserva.close();
+  else reserva.removeAttribute("open");
+  document.body.style.overflow = "";
+}
+
+if (reserva && botoesReserva.length) {
+  botoesReserva.forEach((botao) => botao.addEventListener("click", abrirReserva));
+  if (fecharReserva) fecharReserva.addEventListener("click", fecharPainel);
+  reserva.addEventListener("click", (evento) => {
+    if (evento.target === reserva) fecharPainel();
+  });
+  reserva.addEventListener("close", () => {
+    document.body.style.overflow = "";
+  });
+}
