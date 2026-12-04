@@ -12,9 +12,10 @@ def rodar(nome, w, h):
         pg = b.new_page(viewport={"width": w, "height": h})
         pg.goto("http://localhost:3000/", wait_until="networkidle")
         pg.wait_for_timeout(800)
-        # pontos no meio de cada cena da capa
+        # centro de cada cena da capa
+        passo = pg.evaluate("() => (document.querySelector('.capa').offsetHeight - window.innerHeight) / 5")
         for i in range(6):
-            pg.evaluate(f"window.scrollTo(0, {h * i + h * 0.45})")
+            pg.evaluate(f"window.scrollTo(0, {passo} * {i} + 40)")
             pg.wait_for_timeout(350)
             pg.screenshot(path=f"{OUT}/{nome}-cena{i + 1}.png")
         # topo de cada tela de Boiçucanga
