@@ -198,7 +198,7 @@ p {
 }
 
 .topo.compacto {
-  background: rgba(251, 248, 241, 0.97);
+  background: var(--papel);
   border-bottom-color: var(--linha);
   box-shadow: 0 6px 24px rgba(16, 38, 60, 0.08);
   color: var(--texto);

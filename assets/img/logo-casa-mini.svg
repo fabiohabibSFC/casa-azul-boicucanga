@@ -1,42 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 124" role="img" aria-label="Casa Azul em Boiçucanga">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 100" role="img" aria-label="Casa Azul em Boiçucanga">
   <title>Casa Azul em Boiçucanga</title>
 
-  <!-- areia e onda -->
-  <path d="M14 104 H104 V109 H14 Z" fill="#e3d3b6"/>
-  <path d="M16 116 Q30 111 44 116 T72 116 T100 116 T128 116" stroke="#2f7ba6" stroke-width="2.2" fill="none" opacity="0.4" stroke-linecap="round"/>
-
   <!-- coqueiro -->
-  <path d="M120 106 C118 94 118 84 122 74" stroke="#a9784f" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-  <path d="M122 74 C112 68 104 68 98 72 C106 74 114 76 122 74 Z" fill="#4f7d4a"/>
-  <path d="M122 74 C132 65 141 65 147 69 C139 74 130 76 122 74 Z" fill="#4f7d4a"/>
-  <path d="M122 74 C114 62 116 54 122 50 C124 58 124 66 122 74 Z" fill="#8fbb6d"/>
-  <path d="M122 74 C130 64 138 62 145 64 C138 70 130 74 122 74 Z" fill="#8fbb6d"/>
-
-  <!-- telhado -->
-  <path d="M10 52 L58 20 L106 52 L100 58 L58 30 L16 58 Z" fill="#123a55"/>
-  <path d="M16 58 H100 V61 H16 Z" fill="#123a55"/>
+  <path d="M120 88 C117 76 118 66 123 57" stroke="#a9784f" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M123 57 C115 53 109 53 105 57 C111 58 117 59 123 57 Z" fill="#4a7a48"/>
+  <path d="M123 57 C132 50 139 50 144 54 C137 58 130 59 123 57 Z" fill="#4a7a48"/>
+  <path d="M123 57 C117 46 119 39 124 36 C126 43 125 50 123 57 Z" fill="#7fae63"/>
+  <path d="M123 57 C130 48 137 47 142 49 C136 54 129 57 123 57 Z" fill="#7fae63"/>
 
   <!-- parede -->
-  <path d="M24 59 H92 V104 H24 Z" fill="#1d6190"/>
-  <path d="M24 59 H92 V62 H24 Z" fill="#123a55" opacity="0.35"/>
+  <path d="M24 46 H88 V86 H24 Z" fill="#1c5a80"/>
+
+  <!-- telhado -->
+  <path d="M12 52 L56 24 L100 52 Z" fill="#123a55"/>
+  <path d="M12 52 H100 V55 H12 Z" fill="#123a55"/>
 
   <!-- janelas do andar de cima -->
-  <path d="M30 68 H44 V77 H30 Z" fill="#f4c977"/>
-  <path d="M72 68 H86 V77 H72 Z" fill="#f4c977"/>
-  <g stroke="#123a55" stroke-width="1.1" opacity="0.55">
-    <path d="M37 68 V77 M30 72.5 H44"/>
-    <path d="M79 68 V77 M72 72.5 H86"/>
+  <g>
+    <path d="M30 58 H42 V65 H30 Z" fill="#fbf8f1"/>
+    <path d="M31.4 59.4 H40.6 V63.6 H31.4 Z" fill="#f4c977"/>
+    <path d="M36 59.4 V63.6" stroke="#fbf8f1" stroke-width="1"/>
+    <path d="M70 58 H82 V65 H70 Z" fill="#fbf8f1"/>
+    <path d="M71.4 59.4 H80.6 V63.6 H71.4 Z" fill="#f4c977"/>
+    <path d="M76 59.4 V63.6" stroke="#fbf8f1" stroke-width="1"/>
   </g>
 
   <!-- sacada de tijolo -->
-  <path d="M26 82 H90 V92 H26 Z" fill="#b06a45"/>
-  <g stroke="#fbf8f1" stroke-width="1" opacity="0.3">
-    <path d="M26 84.5 H90 M26 87 H90 M26 89.5 H90"/>
+  <path d="M21 67 H91 V74 H21 Z" fill="#b06a45"/>
+  <g stroke="#fbf8f1" stroke-width="0.8" opacity="0.45">
+    <path d="M21 69.3 H91 M21 71.6 H91"/>
+    <path d="M27 67 V69.3 M39 67 V69.3 M51 67 V69.3 M63 67 V69.3 M75 67 V69.3 M87 67 V69.3"/>
+    <path d="M33 69.3 V71.6 M45 69.3 V71.6 M57 69.3 V71.6 M69 69.3 V71.6 M81 69.3 V71.6"/>
+    <path d="M27 71.6 V74 M39 71.6 V74 M51 71.6 V74 M63 71.6 V74 M75 71.6 V74 M87 71.6 V74"/>
   </g>
+  <path d="M20 65 H92 V67 H20 Z" fill="#8f4f30"/>
+  <path d="M20 74 H92 V75.4 H20 Z" fill="#8f4f30"/>
+  <path d="M24 86 H88 V87.6 H24 Z" fill="#8f4f30" opacity="0.25"/>
 
   <!-- porta e janela -->
-  <path d="M46 95 H66 V104 H46 Z" fill="#8f5330"/>
-  <path d="M56 95 V104" stroke="#123a55" stroke-width="1.2" opacity="0.5"/>
-  <path d="M72 95 H86 V104 H72 Z" fill="#8fbb6d"/>
-  <path d="M79 95 V104 M72 99.5 H86" stroke="#123a55" stroke-width="1.1" opacity="0.6"/>
+  <path d="M46 79 H60 V86 H46 Z" fill="#8a5330"/>
+  <path d="M53 79 V86" stroke="#123a55" stroke-width="1" opacity="0.5"/>
+  <path d="M66 79 H80 V84 H66 Z" fill="#7fae63"/>
+  <path d="M73 79 V84 M66 81.5 H80" stroke="#123a55" stroke-width="0.9" opacity="0.6"/>
 </svg>
