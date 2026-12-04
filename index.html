@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/full/22-por-do-sol.webp">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <link rel="stylesheet" href="assets/css/styles.css?v=6">
 
   <script type="application/ld+json">
   {
@@ -146,15 +146,17 @@
     <section class="capa" id="capa" aria-labelledby="titulo-casa">
       <div class="capa-palco">
 
-      <article class="cena cena--abertura">
-        <div class="cena-midia">
-          <img src="assets/img/full/05-gramado-mato.webp" width="1280" height="960" alt="O gramado grande da casa, cercado pela mata" fetchpriority="high" style="object-position:50% 42%">
+      <article class="cena cena--quadro">
+        <div class="cena-midia" style="background-image:url(assets/img/full/22-por-do-sol.webp)">
+          <img src="assets/img/full/22-por-do-sol.webp" width="1224" height="816" alt="O sol se põe no mar da praia de Boiçucanga, atrás das ilhas" loading="lazy">
         </div>
         <div class="cena-veu"></div>
         <div class="cena-conteudo">
           <p class="olho">Boiçucanga · Litoral Norte · SP</p>
-          <p class="cena-titulo cena-titulo--xl">O quintal é<br>grande assim.</p>
+          <h2 class="cena-titulo cena-titulo--xl">Onde o sol<br>cai no mar</h2>
+          <p class="cena-frase">Todo fim de tarde a praia vira isso: o sol descendo entre as ilhas, a água dourada e o pessoal sentado na areia só olhando.</p>
         </div>
+        <p class="cena-credito">Pôr do sol na praia de Boiçucanga · foto de Julio Szoke</p>
       </article>
 
       <article class="cena cena--retrato">
@@ -165,7 +167,7 @@
         <div class="cena-conteudo">
           <p class="olho">Casa inteira para temporada · Boiçucanga · SP</p>
           <h1 id="titulo-casa">Casa Azul<br>em Boiçucanga</h1>
-          <p class="capa-frase">Antes da casa, tem o mar. Boiçucanga é uma ferradura de areia fina onde o sol cai no horizonte da água, a mata desce até a praia e a cachoeira começa na mesma rua da casa. A casa é inteira sua: aluguel por temporada, para um grupo só.</p>
+          <p class="capa-frase">Antes da casa, tem o mar. Boiçucanga é uma enseada de areia fina onde o sol cai no horizonte da água, a mata desce até a praia e a cachoeira começa na mesma rua da casa. A casa é inteira sua: aluguel por temporada, para um grupo só.</p>
           <div class="capa-acoes">
             <button class="botao" type="button" data-abrir-reserva>Quero reservar</button>
             <a class="botao botao-vazado" href="#boicucanga">Conhecer Boiçucanga</a>
@@ -174,17 +176,15 @@
         </div>
       </article>
 
-      <article class="cena">
+      <article class="cena cena--abertura">
         <div class="cena-midia">
-          <img src="assets/img/full/22-por-do-sol.webp" width="1224" height="816" alt="O sol se põe no mar da praia de Boiçucanga, atrás das ilhas" loading="lazy" style="object-position:50% 55%">
+          <img src="assets/img/full/05-gramado-mato.webp" width="1280" height="960" alt="O gramado grande da casa, cercado pela mata" fetchpriority="high" style="object-position:50% 42%">
         </div>
         <div class="cena-veu"></div>
         <div class="cena-conteudo">
-          <p class="cena-num">01</p>
-          <h2 class="cena-titulo">E o sol cai no mar da ferradura</h2>
-          <p class="cena-frase">Todo fim de tarde a praia vira isso: o sol descendo entre as ilhas, a água dourada e o pessoal sentado na areia só olhando.</p>
+          <p class="olho">Boiçucanga · Litoral Norte · SP</p>
+          <p class="cena-titulo cena-titulo--xl">O quintal é<br>grande assim.</p>
         </div>
-        <p class="cena-credito">Pôr do sol na praia de Boiçucanga · foto de Julio Szoke</p>
       </article>
       </div>
 
@@ -302,7 +302,7 @@
             <p class="lugar-num">01</p>
             <p class="lugar-rotulo">A praia</p>
             <h3>Praia de Boiçucanga</h3>
-            <p>Uma ferradura de areia fina e mar esmeralda, com cerca de 1 km de orla. No canto esquerdo, na foz do rio, a água é calma e vira porto de pesca; no centro e na direita tem tombo e onda para surf.</p>
+            <p>Uma enseada de areia fina e mar esmeralda, com cerca de 1 km de orla. No canto esquerdo, na foz do rio, a água é calma e vira porto de pesca; no centro e na direita tem tombo e onda para surf.</p>
             <p>Quiosques, restaurantes e o centrinho ficam na areia. A trilha da Praia Brava sai do km 160 da Rio–Santos, entre Maresias e Boiçucanga.</p>
             <ul class="lugar-chips"><li>~1 km de areia</li><li>Surf no canto direito</li><li>Água calma na foz do rio</li></ul>
           </div>
@@ -328,7 +328,7 @@
 
       <article class="lugar" id="lugar-rio">
         <div class="lugar-palco">
-          <img class="lugar-foto" src="assets/img/full/20-boiçucanga-aerea.webp" width="1600" height="900" alt="Vista aérea de Boiçucanga com a praia em ferradura e a vila" loading="lazy" style="object-position:50% 50%">
+          <img class="lugar-foto" src="assets/img/full/20-boiçucanga-aerea.webp" width="1600" height="900" alt="Vista aérea de Boiçucanga com a enseada e a vila" loading="lazy" style="object-position:50% 50%">
           <div class="lugar-veu"></div>
           <div class="lugar-texto">
             <p class="lugar-num">03</p>
@@ -400,7 +400,7 @@
         <li><button type="button" data-indice="16"><img src="assets/img/thumb/17-praia.webp" width="1600" height="900" alt="Praia de Boiçucanga vista do deck da orla, com a mata ao fundo" loading="lazy"><span>Praia de Boiçucanga</span></button></li>
         <li><button type="button" data-indice="17"><img src="assets/img/thumb/18-cachoeira.webp" width="1600" height="1067" alt="Cachoeira Samambaiaçu, cortina d'água entre pedras e samambaias" loading="lazy"><span>Cachoeira Samambaiaçu</span></button></li>
         <li><button type="button" data-indice="18"><img src="assets/img/thumb/19-casa-noite.webp" width="960" height="1280" alt="Casa iluminada à noite" loading="lazy"><span>A casa à noite</span></button></li>
-        <li><button type="button" data-indice="19"><img src="assets/img/thumb/20-boiçucanga-aerea.webp" width="1600" height="900" alt="Boiçucanga vista de cima, com a praia em ferradura e a vila" loading="lazy"><span>Boiçucanga do alto</span></button></li>
+        <li><button type="button" data-indice="19"><img src="assets/img/thumb/20-boiçucanga-aerea.webp" width="1600" height="900" alt="Boiçucanga vista de cima, com a enseada e a vila" loading="lazy"><span>Boiçucanga do alto</span></button></li>
         <li><button type="button" data-indice="20"><img src="assets/img/thumb/21-enseada.webp" width="1600" height="900" alt="A enseada de Boiçucanga com o mar azul e a mata ao fundo" loading="lazy"><span>A enseada</span></button></li>
         <li><button type="button" data-indice="21"><img src="assets/img/thumb/22-por-do-sol.webp" width="1224" height="816" alt="Pôr do sol no mar na praia de Boiçucanga" loading="lazy"><span>Pôr do sol</span></button></li>
       </ul>
@@ -498,7 +498,7 @@
         <p class="olho">Contato</p>
         <h2 id="titulo-contato">Fale direto com o dono da casa</h2>
         <p>Respondo rápido no WhatsApp e combino tudo com você: datas, número de hóspedes, chegada e saída.</p>
-        <a class="telefone" href="tel:+5513981003679">+55 13 98100-3679</a>
+        <a class="telefone" href="https://wa.me/5513981003679?text=Quero%20alugar%20a%20Casa%20Azul%20em%20Boi%C3%A7ucanga" target="_blank" rel="noopener">Falar no WhatsApp</a>
         <div class="contato-acoes">
           <a class="botao" href="https://wa.me/5513981003679?text=Ol%C3%A1%21%20Quero%20reservar%20a%20Casa%20Azul%20em%20Boi%C3%A7ucanga." target="_blank" rel="noopener">WhatsApp</a>
           <a class="botao botao-vazado-claro" href="https://www.airbnb.com.br/rooms/1831901500024042736" target="_blank" rel="noopener">Ver no Airbnb</a>
@@ -513,7 +513,7 @@
     <div class="rodape-inner">
       <p class="rodape-marca">Casa Azul em Boiçucanga</p>
       <p>Rua Guilherme dos Santos, 1744 · Praia de Boiçucanga · São Sebastião/SP</p>
-      <p><a href="tel:+5513981003679">+55 13 98100-3679</a> · <a href="https://wa.me/5513981003679" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.airbnb.com.br/rooms/1831901500024042736" target="_blank" rel="noopener">Airbnb</a> · <a href="https://sp.olx.com.br/vale-do-paraiba-e-litoral-norte/temporada/casa-azul-em-boicucanga-temporada-4-quartos-e-piscina-1557870746" target="_blank" rel="noopener">OLX</a></p>
+      <p><a href="https://wa.me/5513981003679?text=Quero%20alugar%20a%20Casa%20Azul%20em%20Boi%C3%A7ucanga" target="_blank" rel="noopener">Falar no WhatsApp</a> · <a href="https://www.airbnb.com.br/rooms/1831901500024042736" target="_blank" rel="noopener">Airbnb</a> · <a href="https://sp.olx.com.br/vale-do-paraiba-e-litoral-norte/temporada/casa-azul-em-boicucanga-temporada-4-quartos-e-piscina-1557870746" target="_blank" rel="noopener">OLX</a></p>
       <p class="assinatura">Fabio Habib</p>
       <div class="termos">
         <p class="termos-titulo">Também procuram</p>
@@ -564,7 +564,7 @@
               <a class="botao botao-vazado-azul" href="https://www.airbnb.com.br/rooms/1831901500024042736?adults=14" target="_blank" rel="noopener">Airbnb</a>
               <a class="botao botao-vazado-azul" href="https://sp.olx.com.br/vale-do-paraiba-e-litoral-norte/temporada/casa-azul-em-boicucanga-temporada-4-quartos-e-piscina-1557870746" target="_blank" rel="noopener">OLX</a>
             </div>
-            <p class="reserva-tel"><a href="tel:+5513981003679">+55 13 98100-3679</a></p>
+            <p class="reserva-tel"><a href="https://wa.me/5513981003679?text=Quero%20alugar%20a%20Casa%20Azul%20em%20Boi%C3%A7ucanga" target="_blank" rel="noopener">Prefiro falar no WhatsApp</a></p>
           </div>
         </div>
       </div>
@@ -581,7 +581,7 @@
     <button class="lb-proximo" type="button" aria-label="Próxima foto">›</button>
   </div>
 
-  <script src="assets/js/main.js?v=5" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
   <script src="assets/js/agenda.js" defer></script>
 </body>
 </html>

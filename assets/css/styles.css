@@ -2395,3 +2395,161 @@ html {
     padding-bottom: 150px;
   }
 }
+
+.capa-rolar { bottom: clamp(10px, 1.8vh, 18px); }
+
+@media (max-width: 860px) {
+  .capa-rolar { bottom: 14px; }
+}
+
+/* Pôr do sol inteiro, sem corte: foto em quadro sobre um fundo desfocado */
+.cena--quadro {
+  background: #050d14;
+}
+
+.cena--quadro .cena-midia {
+  background-size: cover;
+  background-position: center;
+}
+
+.cena--quadro .cena-midia::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) brightness(0.42) saturate(1.15);
+}
+
+.cena--quadro .cena-midia img {
+  position: relative;
+  object-fit: contain;
+  transform: none;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.cena--quadro .cena-veu {
+  background: linear-gradient(180deg, rgba(3, 10, 18, 0.55) 0%, rgba(3, 10, 18, 0.1) 30%, rgba(3, 10, 18, 0.72) 100%);
+}
+
+/* Celular: o texto da casa sai de cima da foto e desce para uma folha azul */
+@media (max-width: 860px) {
+  .cena--retrato .cena-conteudo {
+    background: linear-gradient(180deg, rgba(9, 30, 44, 0.97) 0%, rgba(8, 24, 36, 0.99) 100%);
+    border-radius: 24px 24px 0 0;
+    padding: 26px 22px 24px;
+    margin: 0 -22px 0;
+    box-shadow: 0 -18px 40px rgba(3, 10, 18, 0.45);
+  }
+
+  .cena--retrato .cena-conteudo .olho {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+  }
+
+  .cena--retrato h1 {
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+    margin-bottom: 12px;
+  }
+
+  .cena--retrato .capa-frase {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+
+  .cena--retrato .capa-detalhe {
+    font-size: 0.82rem;
+    padding-top: 12px;
+  }
+}
+
+.cena--quadro .cena-midia img {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: min(86%, 1080px);
+  max-height: 62%;
+  margin: auto auto 12% auto;
+  object-fit: contain;
+}
+
+@media (max-width: 860px) {
+  .cena--quadro .cena-midia img {
+    max-width: 92%;
+    max-height: 44%;
+    margin: calc(var(--topo) + 8px) auto auto auto;
+    inset: 0;
+  }
+
+  .cena--retrato {
+    padding-bottom: 0;
+  }
+
+  .cena--retrato .cena-conteudo {
+    margin-bottom: 0;
+    padding-bottom: 96px;
+  }
+}
+
+@media (min-width: 861px) {
+  .cena--quadro .cena-midia img {
+    margin: 8% 4% auto auto;
+    max-height: 58%;
+  }
+
+  .cena--quadro .cena-conteudo {
+    max-width: 520px;
+  }
+}
+
+.cena--quadro .cena-midia::before {
+  filter: blur(40px) brightness(0.28) saturate(1.1);
+}
+
+@media (min-width: 861px) {
+  .cena--quadro .cena-midia img {
+    margin: calc(var(--topo) + 22px) 4% auto auto;
+    max-height: calc(100% - var(--topo) - 46px);
+  }
+}
+
+@media (max-width: 860px) {
+  .cena--quadro .cena-midia img {
+    position: relative;
+    inset: auto;
+    width: 92%;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: calc(var(--topo) + 10px) auto 0;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .cena--quadro .cena-conteudo {
+    padding-bottom: 96px;
+  }
+}
+
+@media (min-width: 861px) {
+  .cena--quadro .cena-midia img {
+    max-width: min(62%, 980px);
+  }
+
+  .cena--quadro .cena-conteudo {
+    max-width: 470px;
+  }
+}
+
+@media (min-width: 861px) {
+  .cena--quadro .cena-midia img {
+    max-width: min(58%, 900px);
+  }
+
+  .cena--quadro .cena-conteudo {
+    max-width: 440px;
+  }
+}
