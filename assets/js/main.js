@@ -123,86 +123,62 @@ if ("IntersectionObserver" in window && !reduzirMovimento) {
 // Topo que fica sólido depois do primeiro rolar
 const topo = document.getElementById("topo");
 
+const capaTopo = document.getElementById("capa");
+
 function atualizarTopo() {
   if (!topo) return;
-  topo.classList.toggle("compacto", window.scrollY > 40);
+  const limite = capaTopo ? capaTopo.offsetHeight - window.innerHeight - 40 : 40;
+  topo.classList.toggle("compacto", window.scrollY > limite);
 }
 
 window.addEventListener("scroll", atualizarTopo, { passive: true });
 atualizarTopo();
 
-// Capa: slide de fotos em tela cheia
+// Capa: as fotos se fundem conforme a rolagem (a pessoa controla o ritmo)
 const capa = document.getElementById("capa");
-const slides = Array.from(document.querySelectorAll(".capa-slide"));
-const pontos = Array.from(document.querySelectorAll(".slide-ponto"));
-const setas = Array.from(document.querySelectorAll(".slide-seta"));
-const legendaCapa = document.getElementById("abertura-legenda");
-let slideAtual = 0;
-let relogioSlide = null;
-let capaVisivel = true;
+const cenas = Array.from(document.querySelectorAll(".capa-palco .cena"));
+const prefereCalma = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let quadroPendente = null;
 
-function mostrarSlide(indice) {
-  if (!slides.length) return;
-  slideAtual = (indice + slides.length) % slides.length;
-  slides.forEach((img, i) => img.classList.toggle("ativo", i === slideAtual));
-  pontos.forEach((ponto, i) => {
-    ponto.classList.toggle("ativo", i === slideAtual);
-    ponto.setAttribute("aria-pressed", String(i === slideAtual));
-  });
-  if (legendaCapa) legendaCapa.textContent = slides[slideAtual].dataset.legenda || "";
-}
+function pintarCapa() {
+  quadroPendente = null;
+  if (!capa || cenas.length < 2) return;
 
-function pararSlide() {
-  if (relogioSlide) {
-    clearInterval(relogioSlide);
-    relogioSlide = null;
-  }
-}
+  const percurso = capa.offsetHeight - window.innerHeight;
+  const rolagem = Math.min(Math.max(window.scrollY - capa.offsetTop, 0), percurso);
+  const posicao = percurso > 0 ? (rolagem / percurso) * (cenas.length - 1) : 0;
 
-function tocarSlide() {
-  pararSlide();
-  if (reduzirMovimento || slides.length < 2 || !capaVisivel) return;
-  relogioSlide = setInterval(() => mostrarSlide(slideAtual + 1), 5500);
-}
+  cenas.forEach((cena, i) => {
+    const t = posicao - i; // negativo: ainda vai chegar; positivo: já está saindo
+    const d = Math.abs(t);
 
-if (slides.length > 1) {
-  pontos.forEach((ponto, i) => {
-    ponto.addEventListener("click", () => {
-      mostrarSlide(i);
-      tocarSlide();
-    });
-  });
+    // segura inteira na tela e só então funde para a próxima
+    const opacidade = d <= 0.34 ? 1 : Math.max(0, 1 - (d - 0.34) / 0.16);
+    cena.style.opacity = opacidade.toFixed(3);
+    cena.style.visibility = opacidade > 0.02 ? "visible" : "hidden";
 
-  setas.forEach((seta) => {
-    seta.addEventListener("click", () => {
-      mostrarSlide(slideAtual + Number(seta.dataset.dir));
-      tocarSlide();
-    });
-  });
+    const foto = cena.querySelector(".cena-midia img");
+    const texto = cena.querySelector(".cena-conteudo");
 
-  if (capa) {
-    capa.addEventListener("mouseenter", pararSlide);
-    capa.addEventListener("mouseleave", tocarSlide);
-    capa.addEventListener("focusin", pararSlide);
-    capa.addEventListener("focusout", (evento) => {
-      if (!capa.contains(evento.relatedTarget)) tocarSlide();
-    });
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entradas) => {
-        capaVisivel = entradas[0].isIntersecting;
-        if (capaVisivel) tocarSlide();
-        else pararSlide();
-      }, { threshold: 0.15 }).observe(capa);
+    if (!prefereCalma) {
+      if (foto) {
+        const zoom = Math.min(1.12, Math.max(1.02, 1.07 + t * 0.07));
+        foto.style.transform = "scale(" + zoom.toFixed(3) + ")";
+      }
+      if (texto) texto.style.transform = "translateY(" + (Math.min(1, d) * 26).toFixed(1) + "px)";
     }
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) pararSlide();
-    else tocarSlide();
+    if (texto) texto.style.opacity = (d <= 0.34 ? 1 : Math.max(0, 1 - (d - 0.34) / 0.16)).toFixed(3);
   });
+}
 
-  tocarSlide();
+function pedirPintura() {
+  if (!quadroPendente) quadroPendente = requestAnimationFrame(pintarCapa);
+}
+
+if (cenas.length) {
+  window.addEventListener("scroll", pedirPintura, { passive: true });
+  window.addEventListener("resize", pedirPintura);
+  pintarCapa();
 }
 
 // Destaque do item de menu conforme a seção visível

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 252 152" width="240" height="145" role="img" aria-label="Casa Azul em Boiçucanga">
+  <title>Casa Azul em Boiçucanga</title>
+  <g stroke-linejoin="round">
+    <path d="M-2 129 H240" stroke="#fbf8f1" stroke-width="1.2" opacity="0.5"/>
+        <path d="M10 15 H71 V146 H10 Z" fill="#1d6190"/>
+    <path d="M71 37 L240 67 V128 H71 Z" fill="#1d6190"/>
+    <path d="M71 37 L133 21 H240 V67 L71 37 Z" fill="#123a55"/>
+    <path d="M71 37 L240 67" stroke="#fbf8f1" stroke-width="1.6" fill="none" opacity="0.85"/>
+    <path d="M71 110 L240 122 V128 H71 Z" fill="#b9c3b4" opacity="0.85"/>
+    <path d="M-2 10 H72 V15 H-2 Z" fill="#123a55"/>
+    <path d="M19 53 H71 V66 H19 Z" fill="#a85f3c"/>
+    <path d="M19 55 H71 M19 58.5 H71 M19 62 H71" stroke="#fbf8f1" stroke-width="0.9" opacity="0.45"/>
+    <path d="M117 61 H124 V128 H117 Z" fill="#8f5330"/>
+    <path d="M179 72 H186 V128 H179 Z" fill="#8f5330"/>
+    <path d="M27 18 H47 V42 H27 Z" fill="#f4c977"/>
+    <path d="M27 56 H41 V80 H27 Z" fill="#8f5330"/>
+    <path d="M106 78 H136 V101 H106 Z" fill="#f4c977"/>
+    <path d="M166 75 H180 V116 H166 Z" fill="#8f5330"/>
+    <path d="M219 72 H237 V92 H219 Z" fill="#9cc27a"/>
+    <g stroke="#123a55" stroke-width="1.2" fill="none" opacity="0.8">
+      <path d="M37 18 V42 M27 30 H47"/>
+      <path d="M121 78 V101 M106 90 H136"/>
+      <path d="M173 75 V116 M166 95 H180"/>
+      <path d="M228 72 V92 M219 82 H237"/>
+    </g>
+  </g>
+</svg>

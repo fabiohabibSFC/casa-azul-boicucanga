@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/full/19-casa-noite.webp">
+  <link rel="preload" as="image" href="assets/img/full/22-por-do-sol.webp">
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <script type="application/ld+json">
@@ -101,21 +101,25 @@
   </script>
 </head>
 <body>
+  <div class="progresso" aria-hidden="true"><span></span></div>
   <a class="pular" href="#fotos">Pular para as fotos</a>
 
   <header class="topo" id="topo">
     <div class="topo-inner">
       <a class="marca" href="#topo" aria-label="Casa Azul em Boiçucanga, ir para o início">
-        <span class="marca-nome">Casa Azul</span>
-        <span class="marca-local">Boiçucanga · São Sebastião</span>
+        <img class="marca-logo" src="assets/img/logo-casa-mini.svg" alt="" width="42" height="26">
+        <span class="marca-texto">
+          <span class="marca-nome">Casa Azul</span>
+          <span class="marca-local">Boiçucanga · São Sebastião</span>
+        </span>
       </a>
       <nav class="menu" aria-label="Seções do site">
-        <a href="#a-casa">A casa</a>
         <a href="#sabia">Você sabia?</a>
+        <a href="#boicucanga">Boiçucanga</a>
+        <a href="#a-casa">A casa</a>
         <a href="#fotos">Fotos</a>
         <a href="#comodidades">Comodidades</a>
         <a href="#quartos">Quartos</a>
-        <a href="#boicucanga">Boiçucanga</a>
         <a href="#localizacao">Localização</a>
       </nav>
       <button class="botao botao-pequeno" type="button" data-abrir-reserva>Quero reservar</button>
@@ -124,12 +128,12 @@
       </button>
     </div>
     <nav class="menu-mobile" id="menu-mobile" aria-label="Menu no celular" hidden>
-      <a href="#a-casa">A casa</a>
       <a href="#sabia">Você sabia?</a>
+      <a href="#boicucanga">Boiçucanga</a>
+      <a href="#a-casa">A casa</a>
       <a href="#fotos">Fotos</a>
       <a href="#comodidades">Comodidades</a>
       <a href="#quartos">Quartos</a>
-      <a href="#boicucanga">Boiçucanga</a>
       <a href="#localizacao">Localização</a>
       <button class="botao" type="button" data-abrir-reserva>Quero reservar</button>
     </nav>
@@ -137,57 +141,95 @@
 
   <main>
     <section class="capa" id="capa" aria-labelledby="titulo-casa">
-      <div class="capa-midia" aria-hidden="true">
-        <img class="capa-slide ativo" src="assets/img/full/19-casa-noite.webp" width="960" height="1280" alt="" style="object-position:50% 30%" fetchpriority="high" data-legenda="A casa à noite, com a varanda acesa">
-        <img class="capa-slide" src="assets/img/full/04-piscina.webp" width="1200" height="1600" alt="" style="object-position:50% 45%" data-legenda="A piscina particular, no meio do quintal">
-        <img class="capa-slide" src="assets/img/full/17-praia.webp" width="1600" height="900" alt="" style="object-position:50% 50%" data-legenda="Praia de Boiçucanga, a poucos minutos da casa">
-        <img class="capa-slide" src="assets/img/full/18-cachoeira.webp" width="1600" height="1067" alt="" style="object-position:50% 40%" data-legenda="Cachoeira Samambaiaçu, no Parque Estadual da Serra do Mar">
-        <img class="capa-slide" src="assets/img/full/05-gramado-mato.webp" width="1280" height="960" alt="" style="object-position:50% 50%" data-legenda="O gramado grande, cercado pela mata">
-        <img class="capa-slide" src="assets/img/full/02-piscina-e-casa.webp" width="1280" height="960" alt="" style="object-position:50% 50%" data-legenda="A piscina com a casa azul ao fundo">
-        <img class="capa-slide" src="assets/img/full/03-fachada-gramado.webp" width="1200" height="1600" alt="" style="object-position:50% 50%" data-legenda="A churrasqueira coberta, no fundo do quintal">
-        <img class="capa-slide" src="assets/img/full/22-por-do-sol.webp" width="1224" height="816" alt="" style="object-position:50% 55%" data-legenda="O pôr do sol na praia de Boiçucanga">
-      </div>
-      <div class="capa-veu" aria-hidden="true"></div>
+      <div class="capa-palco">
 
-      <div class="capa-base">
-        <div class="capa-conteudo">
-          <p class="olho">Temporada em Boiçucanga · Litoral Norte de São Paulo</p>
+      <article class="cena cena--abertura">
+        <div class="cena-midia">
+          <img src="assets/img/full/22-por-do-sol.webp" width="1224" height="816" alt="O sol se põe no mar da praia de Boiçucanga, atrás das ilhas" fetchpriority="high" style="object-position:50% 55%">
+        </div>
+        <div class="cena-veu"></div>
+        <div class="cena-conteudo">
+          <p class="olho">Litoral Norte · São Sebastião · SP</p>
           <h1 id="titulo-casa">Casa Azul<br>em Boiçucanga</h1>
-          <p class="capa-frase">Tem uma rua em Boiçucanga onde começa a trilha da cachoeira. É lá que fica a casa azul: piscina, gramado para o futebol da tarde, churrasqueira e varanda com rede. O mar fica logo ali embaixo — e o sol cai no horizonte todo fim de tarde.</p>
+          <p class="capa-frase">Antes da casa, tem o mar. Boiçucanga é uma ferradura de areia fina onde o sol cai no horizonte da água, a mata desce até a praia e a cachoeira começa na mesma rua da casa.</p>
           <div class="capa-acoes">
             <button class="botao" type="button" data-abrir-reserva>Quero reservar</button>
-            <a class="botao botao-vazado" href="#fotos">Ver as fotos</a>
+            <a class="botao botao-vazado" href="#boicucanga">Conhecer Boiçucanga</a>
           </div>
           <p class="capa-detalhe">Piscina particular <span aria-hidden="true">·</span> gramado <span aria-hidden="true">·</span> churrasqueira <span aria-hidden="true">·</span> 14 pessoas <span aria-hidden="true">·</span> pets bem-vindos</p>
         </div>
+        <p class="cena-credito">Pôr do sol na praia de Boiçucanga · foto de Julio Szoke</p>
+      </article>
 
-        <div class="capa-controles">
-          <p class="capa-legenda" id="abertura-legenda">A casa à noite, com a varanda acesa</p>
-          <div class="capa-nav">
-            <button type="button" class="slide-seta" data-dir="-1" aria-label="Foto anterior">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="slide-botoes" role="group" aria-label="Escolher foto da capa">
-              <button type="button" class="slide-ponto ativo" aria-label="Foto 1: a casa à noite" aria-pressed="true"></button>
-              <button type="button" class="slide-ponto" aria-label="Foto 2: a piscina" aria-pressed="false"></button>
-              <button type="button" class="slide-ponto" aria-label="Foto 3: a praia" aria-pressed="false"></button>
-              <button type="button" class="slide-ponto" aria-label="Foto 4: a cachoeira" aria-pressed="false"></button>
-              <button type="button" class="slide-ponto" aria-label="Foto 5: o gramado" aria-pressed="false"></button>
-              <button type="button" class="slide-ponto" aria-label="Foto 6: piscina com a casa" aria-pressed="false"></button>
-              <button type="button" class="slide-ponto" aria-label="Foto 7: a varanda" aria-pressed="false"></button>
-              <button type="button" class="slide-ponto" aria-label="Foto 8: o pôr do sol" aria-pressed="false"></button>
-            </div>
-            <button type="button" class="slide-seta" data-dir="1" aria-label="Próxima foto">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
+      <article class="cena">
+        <div class="cena-midia">
+          <img src="assets/img/full/21-enseada.webp" width="1600" height="900" alt="A enseada de Boiçucanga vista de cima, com a mata até a areia" loading="lazy" style="object-position:50% 50%">
+        </div>
+        <div class="cena-veu"></div>
+        <div class="cena-conteudo">
+          <p class="cena-num">01</p>
+          <h2 class="cena-titulo">Uma ferradura de areia fina</h2>
+          <p class="cena-frase">Cerca de um quilômetro de orla, água calma na foz do rio e onda de tombo no canto direito. Quiosque na areia, mata em volta e a trilha da Praia Brava saindo do km 160.</p>
+        </div>
+      </article>
+
+      <article class="cena">
+        <div class="cena-midia">
+          <img src="assets/img/full/18-cachoeira.webp" width="1600" height="1067" alt="Cachoeira Samambaiaçu, com a água caindo entre pedras e samambaias" loading="lazy" style="object-position:50% 45%">
+        </div>
+        <div class="cena-veu"></div>
+        <div class="cena-conteudo">
+          <p class="cena-num">02</p>
+          <h2 class="cena-titulo">Vinte metros de água, na mesma rua</h2>
+          <p class="cena-frase">A Cachoeira Samambaiaçu fica na Rua Guilherme dos Santos, a rua da casa: 1,2 km de trilha, piscina natural cristalina e samambaias gigantes, dentro do Parque Estadual da Serra do Mar.</p>
+        </div>
+      </article>
+
+      <article class="cena">
+        <div class="cena-midia">
+          <img src="assets/img/full/05-gramado-mato.webp" width="1280" height="960" alt="Gramado grande da casa, cercado pela mata" loading="lazy" style="object-position:50% 50%">
+        </div>
+        <div class="cena-veu"></div>
+        <div class="cena-conteudo">
+          <p class="cena-num">03</p>
+          <h2 class="cena-titulo">Futebol de tarde e churrasco no fim do dia</h2>
+          <p class="cena-frase">Gramado cercado pela mata, churrasqueira coberta e mesa comprida para o almoço que não acaba. Cabe a família toda — e o cachorro também.</p>
+        </div>
+      </article>
+
+      <article class="cena">
+        <div class="cena-midia">
+          <img src="assets/img/full/04-piscina.webp" width="1200" height="1600" alt="Piscina particular da casa, com escada de acesso" loading="lazy" style="object-position:50% 45%">
+        </div>
+        <div class="cena-veu"></div>
+        <div class="cena-conteudo">
+          <p class="cena-num">04</p>
+          <h2 class="cena-titulo">A piscina é só de vocês</h2>
+          <p class="cena-frase">Água particular no meio do quintal, sol da manhã e a mata fazendo sombra no fim da tarde. Ninguém divide.</p>
+        </div>
+      </article>
+
+      <article class="cena cena--casa">
+        <div class="cena-midia">
+          <img src="assets/img/full/19-casa-noite.webp" width="960" height="1280" alt="A Casa Azul à noite, com a varanda acesa" loading="lazy" style="object-position:40% 18%">
+        </div>
+        <div class="cena-veu"></div>
+        <div class="cena-conteudo">
+          <p class="cena-num">05</p>
+          <h2 class="cena-titulo">E então você chega na casa azul</h2>
+          <p class="cena-frase">Três suítes e mais um quarto, 14 lugares, varanda com rede e a piscina acesa esperando. Sem Wi-Fi, de propósito.</p>
+          <div class="capa-acoes">
+            <button class="botao" type="button" data-abrir-reserva>Quero reservar</button>
+            <a class="botao botao-vazado" href="#a-casa">Ver a casa</a>
           </div>
         </div>
-      </div>
+        <a class="capa-rolar" href="#a-casa">
+          <span>Role para conhecer a casa</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5v13m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
 
-      <a class="capa-rolar" href="#a-casa">
-        <span>Role para conhecer a casa</span>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5v13m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      </div>
     </section>
 
     <section class="numeros" aria-label="A casa em números">
@@ -234,6 +276,93 @@
           <h3>Tem de tudo na esquina</h3>
           <p>Boiçucanga é o bairro com mais estrutura da costa sul de São Sebastião: banco, supermercado, shopping, farmácia, pronto-socorro e hospital. Dá para esquecer o carro e viver a pé.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="lugares" id="boicucanga" aria-labelledby="titulo-lugares">
+      <div class="lugares-cabecalho">
+        <p class="olho">Conheça Boiçucanga</p>
+        <h2 id="titulo-lugares">Quatro lugares que fazem o dia passar devagar</h2>
+        <p class="secao-sub">A praia, a praça, o rio e a cachoeira — tudo a poucos minutos da casa, no meio do litoral norte.</p>
+      </div>
+
+      <article class="lugar" id="lugar-praia">
+        <div class="lugar-palco">
+          <img class="lugar-foto" src="assets/img/full/17-praia.webp" width="1600" height="900" alt="Praia de Boiçucanga vista do deck da orla, com a mata ao fundo" loading="lazy" style="object-position:50% 55%">
+          <div class="lugar-veu"></div>
+          <div class="lugar-texto">
+            <p class="lugar-num">01</p>
+            <p class="lugar-rotulo">A praia</p>
+            <h3>Praia de Boiçucanga</h3>
+            <p>Uma ferradura de areia fina e mar esmeralda, com cerca de 1 km de orla. No canto esquerdo, na foz do rio, a água é calma e vira porto de pesca; no centro e na direita tem tombo e onda para surf.</p>
+            <p>Quiosques, restaurantes e o centrinho ficam na areia. A trilha da Praia Brava sai do km 160 da Rio–Santos, entre Maresias e Boiçucanga.</p>
+            <ul class="lugar-chips"><li>~1 km de areia</li><li>Surf no canto direito</li><li>Água calma na foz do rio</li></ul>
+          </div>
+          <p class="lugar-credito">Foto: Larissa Fraga · CC BY 3.0</p>
+        </div>
+      </article>
+
+      <article class="lugar" id="lugar-praca">
+        <div class="lugar-palco">
+          <img class="lugar-foto" src="assets/img/full/22-por-do-sol.webp" width="1224" height="816" alt="Pôr do sol no mar visto da Praça Pôr do Sol em Boiçucanga" loading="lazy" style="object-position:50% 55%">
+          <div class="lugar-veu"></div>
+          <div class="lugar-texto">
+            <p class="lugar-num">02</p>
+            <p class="lugar-rotulo">A praça</p>
+            <h3>Praça Pôr do Sol</h3>
+            <p>A praça à beira-mar é o point do fim de tarde: caminhada, ioga, alongamento e o sol caindo no horizonte na sua frente.</p>
+            <p>De vez em quando tem feira de artesanato, música ao vivo e festival de cerveja artesanal. O espaço foi destaque do Guia de Bem-Estar do Estado de São Paulo em 2025.</p>
+            <ul class="lugar-chips"><li>Ioga e alongamento</li><li>Feira CriAtiva</li><li>Festival da Cerveja</li></ul>
+          </div>
+          <p class="lugar-credito">Foto: Julio Szoke · CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <article class="lugar" id="lugar-rio">
+        <div class="lugar-palco">
+          <img class="lugar-foto" src="assets/img/full/20-boiçucanga-aerea.webp" width="1600" height="900" alt="Vista aérea de Boiçucanga com a praia em ferradura e a vila" loading="lazy" style="object-position:50% 50%">
+          <div class="lugar-veu"></div>
+          <div class="lugar-texto">
+            <p class="lugar-num">03</p>
+            <p class="lugar-rotulo">O rio</p>
+            <h3>Rio Boiçucanga e os barcos</h3>
+            <p>Do alto dá para ver a vila abraçada pela mata e o rio desenhando a ponta da praia. Lá embaixo, os barcos de pesca balançam na água calma.</p>
+            <p>É dali que saem as lanchas para a Ilha das Couves, a Ilha dos Gatos e o arquipélago de Alcatrazes. Ilhabela fica do outro lado do canal, pela balsa.</p>
+            <ul class="lugar-chips"><li>Lancha para as ilhas</li><li>Alcatrazes</li><li>Balsa de Ilhabela</li></ul>
+          </div>
+          <p class="lugar-credito">Foto: Mark Hillary · CC BY 2.0</p>
+        </div>
+      </article>
+
+      <article class="lugar" id="lugar-cachoeira">
+        <div class="lugar-palco">
+          <img class="lugar-foto" src="assets/img/full/18-cachoeira.webp" width="1600" height="1067" alt="Cachoeira Samambaiaçu, com a água caindo entre pedras e samambaias" loading="lazy" style="object-position:50% 45%">
+          <div class="lugar-veu"></div>
+          <div class="lugar-texto">
+            <p class="lugar-num">04</p>
+            <p class="lugar-rotulo">A cachoeira</p>
+            <h3>Cachoeira Samambaiaçu</h3>
+            <p>Uma cortina d'água de cerca de 20 metros caindo numa piscina natural cristalina, cercada de samambaias gigantes, dentro do Parque Estadual da Serra do Mar.</p>
+            <p>A trilha é gratuita, tem 1,2 km por trecho (30 a 40 minutos) com escadas e corrimãos, e começa na Rua Guilherme dos Santos — a mesma rua da casa.</p>
+            <ul class="lugar-chips"><li>20 m de queda</li><li>Trilha de 1,2 km</li><li>Na rua da casa</li></ul>
+          </div>
+          <p class="lugar-credito">Foto: Marciorleite · CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <div class="lugares-fecho">
+        <ul class="chips" aria-label="O que tem por perto">
+          <li>Beira Praia Shopping e centrinho</li>
+          <li>Feira CriAtiva na praça</li>
+          <li>Festival da Cerveja Artesanal</li>
+          <li>Trilha da Praia Brava</li>
+          <li>Voo de parapente</li>
+          <li>Balsa para Ilhabela</li>
+          <li>Passeio a Alcatrazes</li>
+          <li>Maresias a 10 km</li>
+        </ul>
+
+        <p class="arredores-creditos">Fotos da praia, da cachoeira, da vista aérea e do pôr do sol: <a href="https://commons.wikimedia.org/wiki/File:S%C3%A3o_Sebasti%C3%A3o_-_Praia_de_Boi%C3%A7ucanga_-_panoramio_(3).jpg" target="_blank" rel="noopener">Larissa Fraga</a> (CC BY 3.0), <a href="https://commons.wikimedia.org/wiki/File:Cachoeira_em_Boi%C3%A7ucanga_SP_-_Cachoeira_Samambaia%C3%A7u.jpg" target="_blank" rel="noopener">Marciorleite</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Boi%C3%A7ucanga,_SP_(53205594284).jpg" target="_blank" rel="noopener">Mark Hillary</a> (CC BY 2.0) e <a href="https://commons.wikimedia.org/wiki/File:Por_do_Sol_em_Boi%C3%A7ucanga_02.jpg" target="_blank" rel="noopener">Julio Szoke</a> (CC BY-SA 4.0), via Wikimedia Commons. Informações: <a href="https://www.turismosaosebastiao.com.br/item/boicucanga" target="_blank" rel="noopener">Secretaria de Turismo de São Sebastião</a> e <a href="https://pt.wikipedia.org/wiki/Boi%C3%A7ucanga" target="_blank" rel="noopener">Wikipédia</a>.</p>
       </div>
     </section>
 
@@ -353,65 +482,6 @@
         </a>
         <p class="local-mapa-nota">Localização aproximada da rua, com a praia de Boiçucanga ao sul. Mapa © OpenStreetMap — <a href="https://www.google.com/maps/search/?api=1&query=Rua+Guilherme+dos+Santos+1744+Boi%C3%A7ucanga+S%C3%A3o+Sebasti%C3%A3o" target="_blank" rel="noopener">abrir no Google Maps</a>.</p>
       </div>
-    </section>
-
-    <section class="secao arredores-secao" id="boicucanga" aria-labelledby="titulo-arredores">
-      <div class="secao-cabecalho">
-        <p class="olho">Conheça Boiçucanga</p>
-        <h2 id="titulo-arredores">A praia, a praça, o rio e a cachoeira</h2>
-        <p class="secao-sub">Quatro lugares que fazem o dia passar devagar — e o resto do litoral norte a poucos quilômetros de casa.</p>
-      </div>
-
-      <div class="arredores">
-        <article class="arredores-item">
-          <img src="assets/img/full/17-praia.webp" width="1600" height="900" alt="Praia de Boiçucanga vista do deck da orla, com a mata ao fundo" loading="lazy">
-          <div>
-            <h3>Praia de Boiçucanga</h3>
-            <p>Uma ferradura de areia fina e mar esmeralda, com cerca de 1 km de orla. No canto esquerdo, na foz do rio, a água é calma e vira porto de pesca; no centro e na direita tem tombo e onda para surf.</p>
-            <p>Quiosques, restaurantes e o centrinho ficam na areia. A trilha da Praia Brava sai do km 160 da Rio–Santos, entre Maresias e Boiçucanga.</p>
-          </div>
-        </article>
-
-        <article class="arredores-item">
-          <img src="assets/img/full/22-por-do-sol.webp" width="1224" height="816" alt="Pôr do sol no mar visto da Praça Pôr do Sol em Boiçucanga" loading="lazy">
-          <div>
-            <h3>Praça Pôr do Sol</h3>
-            <p>A praça à beira-mar é o point do fim de tarde: caminhada, ioga, alongamento e o sol caindo no horizonte na sua frente.</p>
-            <p>De vez em quando tem feira de artesanato, música ao vivo e festival de cerveja artesanal. O espaço foi destaque do Guia de Bem-Estar do Estado de São Paulo em 2025.</p>
-          </div>
-        </article>
-
-        <article class="arredores-item">
-          <img src="assets/img/full/20-boiçucanga-aerea.webp" width="1600" height="900" alt="Vista aérea de Boiçucanga com a praia em ferradura e a vila" loading="lazy">
-          <div>
-            <h3>Rio Boiçucanga e os barcos</h3>
-            <p>Do alto dá para ver a vila abraçada pela mata e o rio desenhando a ponta da praia. Lá embaixo, os barcos de pesca balançam na água calma.</p>
-            <p>É dali que saem as lanchas para a Ilha das Couves, a Ilha dos Gatos e o arquipélago de Alcatrazes. Ilhabela fica do outro lado do canal, pela balsa.</p>
-          </div>
-        </article>
-
-        <article class="arredores-item">
-          <img src="assets/img/full/18-cachoeira.webp" width="1600" height="1067" alt="Cachoeira Samambaiaçu, com a água caindo entre pedras e samambaias" loading="lazy">
-          <div>
-            <h3>Cachoeira Samambaiaçu</h3>
-            <p>Uma cortina d'água de cerca de 20 metros caindo numa piscina natural cristalina, cercada de samambaias gigantes, dentro do Parque Estadual da Serra do Mar.</p>
-            <p>A trilha é gratuita, tem 1,2 km por trecho (30 a 40 minutos) com escadas e corrimãos, e começa na Rua Guilherme dos Santos — a mesma rua da casa.</p>
-          </div>
-        </article>
-      </div>
-
-      <ul class="chips" aria-label="O que tem por perto">
-        <li>Beira Praia Shopping e centrinho</li>
-        <li>Feira CriAtiva na praça</li>
-        <li>Festival da Cerveja Artesanal</li>
-        <li>Trilha da Praia Brava</li>
-        <li>Voo de parapente</li>
-        <li>Balsa para Ilhabela</li>
-        <li>Passeio a Alcatrazes</li>
-        <li>Maresias a 10 km</li>
-      </ul>
-
-      <p class="arredores-creditos">Fotos da praia, da cachoeira, da vista aérea e do pôr do sol: <a href="https://commons.wikimedia.org/wiki/File:S%C3%A3o_Sebasti%C3%A3o_-_Praia_de_Boi%C3%A7ucanga_-_panoramio_(3).jpg" target="_blank" rel="noopener">Larissa Fraga</a> (CC BY 3.0), <a href="https://commons.wikimedia.org/wiki/File:Cachoeira_em_Boi%C3%A7ucanga_SP_-_Cachoeira_Samambaia%C3%A7u.jpg" target="_blank" rel="noopener">Marciorleite</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Boi%C3%A7ucanga,_SP_(53205594284).jpg" target="_blank" rel="noopener">Mark Hillary</a> (CC BY 2.0) e <a href="https://commons.wikimedia.org/wiki/File:Por_do_Sol_em_Boi%C3%A7ucanga_02.jpg" target="_blank" rel="noopener">Julio Szoke</a> (CC BY-SA 4.0), via Wikimedia Commons. Informações: <a href="https://www.turismosaosebastiao.com.br/item/boicucanga" target="_blank" rel="noopener">Secretaria de Turismo de São Sebastião</a> e <a href="https://pt.wikipedia.org/wiki/Boi%C3%A7ucanga" target="_blank" rel="noopener">Wikipédia</a>.</p>
     </section>
 
     <section class="contato" id="contato" aria-labelledby="titulo-contato">
