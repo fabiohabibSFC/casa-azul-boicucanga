@@ -14,6 +14,12 @@ O site repete as condições do anúncio: R$ 775 a diária (R$ 837 no fim de sem
 
 O endereço completo está publicado por decisão do proprietário. A página do Instagram ainda não entra no site porque a conta @casaazulboicucanga foi desativada pelo Meta e será recriada pelo celular.
 
+## Agenda
+
+A seção de agenda lê `assets/data/calendario.json`, desenha três meses e deixa o visitante marcar entrada e saída; o botão do Airbnb já sai com `check_in` e `check_out` na URL. Para atualizar, o caminho é: colar o link iCal do Airbnb em `assets/data/fontes.json`, registrar reservas fechadas por fora em `assets/data/bloqueios-olx.json` e rodar `python3 tools/atualizar-calendario.py`. O script soma as duas fontes, une períodos vizinhos e regrava o JSON; publicar o site depois disso deixa a agenda no ar atualizada.
+
+O iCal do Airbnb se atualiza sozinho quando entra reserva na plataforma, então basta repetir o comando e publicar. A OLX não tem calendário nem exportação, por isso as datas fechadas por lá entram à mão no arquivo de bloqueios.
+
 ## Desenvolvimento
 
 O servidor local é `python3 -m http.server 3000 --bind 0.0.0.0`. A publicação usa saída estática com o diretório do projeto como raiz.

@@ -1,0 +1,4 @@
+{
+  "airbnb_ical": "",
+  "nota": "Cole aqui o link iCal exportado pela agenda do Airbnb (Painel do anfitrião > Agenda > Sincronizar agendas > Exportar). Depois rode python3 tools/atualizar-calendario.py."
+}
