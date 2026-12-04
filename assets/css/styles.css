@@ -398,7 +398,7 @@ p {
 .secao {
   max-width: var(--largura);
   margin: 0 auto;
-  padding: clamp(56px, 8vw, 104px) 24px;
+  padding: clamp(48px, 6vw, 80px) 24px;
 }
 
 .secao-cabecalho {
@@ -441,19 +441,25 @@ p {
   list-style: none;
   margin: 0;
   padding: 0;
-  columns: 4;
-  column-gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
 }
 
 .galeria li {
-  break-inside: avoid;
-  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.galeria li:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
 }
 
 .galeria button {
   position: relative;
   display: block;
   width: 100%;
+  height: 100%;
   padding: 0;
   border: 0;
   border-radius: var(--raio);
@@ -464,7 +470,14 @@ p {
 
 .galeria img {
   width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   transition: transform 400ms ease;
+}
+
+.galeria li:first-child img {
+  aspect-ratio: auto;
 }
 
 .galeria button:hover img {
@@ -517,9 +530,23 @@ p {
   color: var(--texto-suave);
 }
 
-.sem-wifi {
+.lista-comodidades li.sem-wifi {
   background: var(--noite);
   border-color: var(--noite);
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+}
+
+.lista-comodidades li.sem-wifi h3 {
+  margin: 0;
+}
+
+.lista-comodidades li.sem-wifi p {
+  margin: 0;
+  max-width: 60ch;
 }
 
 .sem-wifi h3 {
@@ -692,11 +719,8 @@ p {
 }
 
 .pedimos li::before {
-  content: "·";
+  content: "—";
   color: var(--azul);
-  font-size: 1.6rem;
-  line-height: 1;
-  top: -2px;
 }
 
 /* Localização */
@@ -715,13 +739,19 @@ p {
   color: var(--texto-suave);
 }
 
-.local-mapa iframe {
+.local-mapa img {
   width: 100%;
-  height: 420px;
+  height: auto;
   border: 1px solid var(--linha);
   border-radius: var(--raio-grande);
   box-shadow: var(--sombra);
-  filter: saturate(0.9);
+  display: block;
+}
+
+.local-mapa-nota {
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+  margin: 10px 0 0;
 }
 
 /* Arredores */
@@ -1007,12 +1037,8 @@ p {
   }
 
   .galeria {
-    columns: 2;
-    column-gap: 10px;
-  }
-
-  .galeria li {
-    margin-bottom: 10px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 
   .casa-fotos img:first-child {
@@ -1030,10 +1056,6 @@ p {
 
   .arredores-item div {
     padding: 0 22px 22px;
-  }
-
-  .local-mapa iframe {
-    height: 320px;
   }
 
   .lightbox {
