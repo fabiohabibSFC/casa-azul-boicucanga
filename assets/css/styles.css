@@ -647,6 +647,119 @@ p {
   width: 100%;
 }
 
+/* Agenda */
+
+.agenda-meses {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.agenda-mes {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-grande);
+  padding: 18px 16px 20px;
+}
+
+.agenda-mes-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  color: var(--azul-escuro);
+  margin: 0 0 12px;
+  text-transform: capitalize;
+}
+
+.agenda-grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.agenda-dia-semana {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+  padding-bottom: 4px;
+}
+
+.agenda-vazio {
+  display: block;
+}
+
+.agenda-dia {
+  aspect-ratio: 1;
+  min-height: 34px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #eef4f2;
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.agenda-dia.livre:hover {
+  border-color: var(--verde);
+}
+
+.agenda-dia.ocupado {
+  background: #e4ded2;
+  color: #9a9082;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.agenda-dia.passado {
+  background: transparent;
+  color: #c3bbad;
+  cursor: default;
+}
+
+.agenda-dia.escolhido {
+  background: var(--azul);
+  color: var(--papel);
+  font-weight: 700;
+}
+
+.agenda-reserva {
+  margin-top: 26px;
+  background: var(--areia);
+  border-radius: var(--raio-grande);
+  padding: 22px 24px;
+}
+
+.agenda-escolha {
+  margin: 0 0 16px;
+  font-weight: 500;
+}
+
+.agenda-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.botao-vazado-azul {
+  background: transparent;
+  color: var(--azul-escuro);
+  border-color: var(--azul);
+}
+
+.botao-vazado-azul:hover {
+  background: var(--azul);
+  color: var(--papel);
+  border-color: var(--azul);
+}
+
+.agenda-nota {
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+  margin: 14px 0 0;
+}
+
 /* Regras */
 
 .regras {
@@ -1039,6 +1152,10 @@ p {
   .galeria {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+  }
+
+  .agenda-meses {
+    grid-template-columns: 1fr;
   }
 
   .casa-fotos img:first-child {

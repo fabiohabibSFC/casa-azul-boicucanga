@@ -75,6 +75,7 @@
         <a href="#comodidades">Comodidades</a>
         <a href="#quartos">Quartos</a>
         <a href="#precos">Preços</a>
+        <a href="#agenda">Agenda</a>
         <a href="#regras">Regras</a>
         <a href="#localizacao">Localização</a>
       </nav>
@@ -89,6 +90,7 @@
       <a href="#comodidades">Comodidades</a>
       <a href="#quartos">Quartos</a>
       <a href="#precos">Preços</a>
+      <a href="#agenda">Agenda</a>
       <a href="#regras">Regras</a>
       <a href="#localizacao">Localização</a>
       <a href="#contato">Contato</a>
@@ -238,6 +240,24 @@
       </div>
     </section>
 
+    <section class="secao agenda" id="agenda" aria-labelledby="titulo-agenda">
+      <div class="secao-cabecalho">
+        <p class="olho">Agenda</p>
+        <h2 id="titulo-agenda">Datas livres e ocupadas</h2>
+        <p class="secao-sub">Toque num dia livre para marcar a entrada e outro para a saída. Os dias em cinza já estão reservados no Airbnb ou na OLX.</p>
+      </div>
+      <div class="agenda-meses" id="agenda-meses" aria-live="polite"></div>
+      <div class="agenda-reserva">
+        <p class="agenda-escolha" id="agenda-escolha">Nenhuma data escolhida ainda.</p>
+        <div class="agenda-acoes">
+          <a class="botao" id="link-airbnb-datas" href="https://www.airbnb.com.br/rooms/1831901500024042736?adults=14" target="_blank" rel="noopener">Reservar no Airbnb</a>
+          <a class="botao botao-vazado-azul" href="https://wa.me/5513981003679?text=Ol%C3%A1%21%20Vi%20a%20agenda%20do%20site%20e%20quero%20reservar%20a%20Casa%20Azul." target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="botao botao-vazado-azul" href="https://sp.olx.com.br/vale-do-paraiba-e-litoral-norte/temporada/casa-azul-em-boicucanga-temporada-4-quartos-e-piscina-1557870746" target="_blank" rel="noopener">Ver na OLX</a>
+        </div>
+        <p class="agenda-nota" id="agenda-nota"></p>
+      </div>
+    </section>
+
     <section class="secao regras" id="regras" aria-labelledby="titulo-regras">
       <div class="secao-cabecalho">
         <p class="olho">Regras da casa</p>
@@ -343,5 +363,6 @@
   </div>
 
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/agenda.js" defer></script>
 </body>
 </html>
