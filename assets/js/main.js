@@ -117,13 +117,26 @@ if ("IntersectionObserver" in window && !reduzirMovimento) {
   });
 }
 
-// Slide da abertura
-const slides = Array.from(document.querySelectorAll(".abertura-foto .slide"));
+// Topo que fica sólido depois do primeiro rolar
+const topo = document.getElementById("topo");
+
+function atualizarTopo() {
+  if (!topo) return;
+  topo.classList.toggle("compacto", window.scrollY > 40);
+}
+
+window.addEventListener("scroll", atualizarTopo, { passive: true });
+atualizarTopo();
+
+// Capa: slide de fotos em tela cheia
+const capa = document.getElementById("capa");
+const slides = Array.from(document.querySelectorAll(".capa-slide"));
 const pontos = Array.from(document.querySelectorAll(".slide-ponto"));
-const legendaAbertura = document.getElementById("abertura-legenda");
-const caixaAbertura = document.querySelector(".abertura-foto");
+const setas = Array.from(document.querySelectorAll(".slide-seta"));
+const legendaCapa = document.getElementById("abertura-legenda");
 let slideAtual = 0;
 let relogioSlide = null;
+let capaVisivel = true;
 
 function mostrarSlide(indice) {
   if (!slides.length) return;
@@ -133,7 +146,7 @@ function mostrarSlide(indice) {
     ponto.classList.toggle("ativo", i === slideAtual);
     ponto.setAttribute("aria-pressed", String(i === slideAtual));
   });
-  if (legendaAbertura) legendaAbertura.textContent = slides[slideAtual].dataset.legenda || "";
+  if (legendaCapa) legendaCapa.textContent = slides[slideAtual].dataset.legenda || "";
 }
 
 function pararSlide() {
@@ -145,7 +158,7 @@ function pararSlide() {
 
 function tocarSlide() {
   pararSlide();
-  if (reduzirMovimento || slides.length < 2) return;
+  if (reduzirMovimento || slides.length < 2 || !capaVisivel) return;
   relogioSlide = setInterval(() => mostrarSlide(slideAtual + 1), 5500);
 }
 
@@ -157,11 +170,28 @@ if (slides.length > 1) {
     });
   });
 
-  if (caixaAbertura) {
-    caixaAbertura.addEventListener("mouseenter", pararSlide);
-    caixaAbertura.addEventListener("mouseleave", tocarSlide);
-    caixaAbertura.addEventListener("focusin", pararSlide);
-    caixaAbertura.addEventListener("focusout", tocarSlide);
+  setas.forEach((seta) => {
+    seta.addEventListener("click", () => {
+      mostrarSlide(slideAtual + Number(seta.dataset.dir));
+      tocarSlide();
+    });
+  });
+
+  if (capa) {
+    capa.addEventListener("mouseenter", pararSlide);
+    capa.addEventListener("mouseleave", tocarSlide);
+    capa.addEventListener("focusin", pararSlide);
+    capa.addEventListener("focusout", (evento) => {
+      if (!capa.contains(evento.relatedTarget)) tocarSlide();
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entradas) => {
+        capaVisivel = entradas[0].isIntersecting;
+        if (capaVisivel) tocarSlide();
+        else pararSlide();
+      }, { threshold: 0.15 }).observe(capa);
+    }
   }
 
   document.addEventListener("visibilitychange", () => {
@@ -171,3 +201,40 @@ if (slides.length > 1) {
 
   tocarSlide();
 }
+
+// Destaque do item de menu conforme a seção visível
+const linksMenu = Array.from(document.querySelectorAll('.menu a[href^="#"]'));
+const secoes = linksMenu
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+if ("IntersectionObserver" in window && secoes.length) {
+  const espiar = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (!entrada.isIntersecting) return;
+      linksMenu.forEach((link) => {
+        link.classList.toggle("atual", link.getAttribute("href") === "#" + entrada.target.id);
+      });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+
+  secoes.forEach((secao) => espiar.observe(secao));
+}
+
+// Barra de WhatsApp no celular, depois que a capa sai da tela
+const barraZap = document.getElementById("barra-zap");
+
+if (barraZap) {
+  const olharBarra = () => {
+    barraZap.classList.toggle("visivel", window.scrollY > window.innerHeight * 0.75);
+  };
+  window.addEventListener("scroll", olharBarra, { passive: true });
+  olharBarra();
+}
+
+// Enquanto a capa está na tela, nenhum item do menu fica marcado
+window.addEventListener("scroll", () => {
+  if (window.scrollY < window.innerHeight * 0.6) {
+    linksMenu.forEach((link) => link.classList.remove("atual"));
+  }
+}, { passive: true });

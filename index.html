@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/full/01-casa-fachada.webp">
+  <link rel="preload" as="image" href="assets/img/full/19-casa-noite.webp">
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <script type="application/ld+json">
@@ -98,34 +98,56 @@
   </header>
 
   <main>
-    <section class="abertura" aria-labelledby="titulo-casa">
-      <div class="abertura-texto">
-        <p class="olho">Temporada em Boiçucanga · Litoral Norte de São Paulo</p>
-        <h1 id="titulo-casa">Casa Azul em Boiçucanga</h1>
-        <p class="abertura-frase">Uma casa grande e azul, de portão aberto para a piscina, com gramado para o futebol da tarde e churrasqueira para o fim do dia. Cabem 14 pessoas, o cachorro e os amigos que aparecerem.</p>
-        <div class="abertura-acoes">
-          <a class="botao" href="https://wa.me/5513981003679?text=Ol%C3%A1%21%20Quero%20reservar%20a%20Casa%20Azul%20em%20Boi%C3%A7ucanga.%20Quais%20datas%20est%C3%A3o%20livres%3F" target="_blank" rel="noopener">Falar no WhatsApp</a>
-          <a class="botao botao-vazado" href="#fotos">Ver as fotos</a>
-        </div>
-        <p class="abertura-preco"><strong>Diárias a partir de R$ 775</strong> · mínimo de 2 noites · livre a partir de 13/12 · Réveillon já reservado</p>
+    <section class="capa" id="capa" aria-labelledby="titulo-casa">
+      <div class="capa-midia" aria-hidden="true">
+        <img class="capa-slide ativo" src="assets/img/full/19-casa-noite.webp" width="960" height="1280" alt="" style="object-position:50% 30%" fetchpriority="high" data-legenda="A casa à noite, com a varanda acesa">
+        <img class="capa-slide" src="assets/img/full/04-piscina.webp" width="1200" height="1600" alt="" style="object-position:50% 45%" data-legenda="A piscina particular, no meio do quintal">
+        <img class="capa-slide" src="assets/img/full/17-praia.webp" width="896" height="555" alt="" style="object-position:50% 50%" data-legenda="Praia de Boiçucanga, a poucos minutos da casa">
+        <img class="capa-slide" src="assets/img/full/18-cachoeira.webp" width="814" height="1280" alt="" style="object-position:50% 40%" data-legenda="Cachoeira de Boiçucanga, água fresca o ano todo">
+        <img class="capa-slide" src="assets/img/full/05-gramado-mato.webp" width="1280" height="960" alt="" style="object-position:50% 50%" data-legenda="O gramado grande, cercado pela mata">
+        <img class="capa-slide" src="assets/img/full/02-piscina-e-casa.webp" width="1280" height="960" alt="" style="object-position:50% 50%" data-legenda="A piscina com a casa azul ao fundo">
+        <img class="capa-slide" src="assets/img/full/03-fachada-gramado.webp" width="1200" height="1600" alt="" style="object-position:50% 50%" data-legenda="A varanda e o gramado da frente">
       </div>
-      <figure class="abertura-foto">
-        <img class="slide ativo" src="assets/img/full/02-piscina-e-casa.webp" width="1280" height="960" alt="Piscina azul em frente à casa, com a mata ao redor" fetchpriority="high" data-legenda="A piscina, com a casa e a mata em volta">
-        <img class="slide" src="assets/img/full/17-praia.webp" width="896" height="555" alt="Praia de Boiçucanga, mar calmo e mata ao fundo" loading="lazy" data-legenda="Praia de Boiçucanga, a poucos minutos da casa">
-        <img class="slide" src="assets/img/full/18-cachoeira.webp" width="814" height="1280" alt="Cachoeira de Boiçucanga entre pedras e mata" loading="lazy" data-legenda="Cachoeira de Boiçucanga, água fresca o ano todo">
-        <img class="slide" src="assets/img/full/05-gramado-mato.webp" width="1280" height="960" alt="Gramado grande cercado pela mata" loading="lazy" data-legenda="O gramado, cercado pela mata">
-        <img class="slide" src="assets/img/full/03-fachada-gramado.webp" width="1200" height="1600" alt="Fachada azul da casa com o gramado na frente" loading="lazy" data-legenda="A casa azul, vista do gramado">
-        <img class="slide" src="assets/img/full/01-casa-fachada.webp" width="960" height="1280" alt="Fachada azul da Casa Azul, com portão e jardim" loading="lazy" data-legenda="Rua Guilherme dos Santos, 1744">
-        <div class="slide-botoes" role="group" aria-label="Trocar foto da abertura">
-          <button type="button" class="slide-ponto ativo" aria-label="Foto 1: piscina" aria-pressed="true"></button>
-          <button type="button" class="slide-ponto" aria-label="Foto 2: praia" aria-pressed="false"></button>
-          <button type="button" class="slide-ponto" aria-label="Foto 3: cachoeira" aria-pressed="false"></button>
-          <button type="button" class="slide-ponto" aria-label="Foto 4: gramado" aria-pressed="false"></button>
-          <button type="button" class="slide-ponto" aria-label="Foto 5: fachada com gramado" aria-pressed="false"></button>
-          <button type="button" class="slide-ponto" aria-label="Foto 6: fachada" aria-pressed="false"></button>
+      <div class="capa-veu" aria-hidden="true"></div>
+
+      <div class="capa-base">
+        <div class="capa-conteudo">
+          <p class="olho">Temporada em Boiçucanga · Litoral Norte de São Paulo</p>
+          <h1 id="titulo-casa">Casa Azul<br>em Boiçucanga</h1>
+          <p class="capa-frase">Uma casa grande e azul, de portão aberto para a piscina, com gramado para o futebol da tarde e churrasqueira para o fim do dia. Cabem 14 pessoas, o cachorro e os amigos que aparecerem.</p>
+          <div class="capa-acoes">
+            <a class="botao" href="https://wa.me/5513981003679?text=Ol%C3%A1%21%20Quero%20reservar%20a%20Casa%20Azul%20em%20Boi%C3%A7ucanga.%20Quais%20datas%20est%C3%A3o%20livres%3F" target="_blank" rel="noopener">Falar no WhatsApp</a>
+            <a class="botao botao-vazado" href="#fotos">Ver as fotos</a>
+          </div>
+          <p class="capa-preco"><strong>Diárias a partir de R$ 775</strong> <span aria-hidden="true">·</span> mínimo de 2 noites <span aria-hidden="true">·</span> veja as datas livres na agenda</p>
         </div>
-        <figcaption id="abertura-legenda">A piscina, com a casa e a mata em volta</figcaption>
-      </figure>
+
+        <div class="capa-controles">
+          <p class="capa-legenda" id="abertura-legenda">A casa à noite, com a varanda acesa</p>
+          <div class="capa-nav">
+            <button type="button" class="slide-seta" data-dir="-1" aria-label="Foto anterior">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="slide-botoes" role="group" aria-label="Escolher foto da capa">
+              <button type="button" class="slide-ponto ativo" aria-label="Foto 1: a casa à noite" aria-pressed="true"></button>
+              <button type="button" class="slide-ponto" aria-label="Foto 2: a piscina" aria-pressed="false"></button>
+              <button type="button" class="slide-ponto" aria-label="Foto 3: a praia" aria-pressed="false"></button>
+              <button type="button" class="slide-ponto" aria-label="Foto 4: a cachoeira" aria-pressed="false"></button>
+              <button type="button" class="slide-ponto" aria-label="Foto 5: o gramado" aria-pressed="false"></button>
+              <button type="button" class="slide-ponto" aria-label="Foto 6: piscina com a casa" aria-pressed="false"></button>
+              <button type="button" class="slide-ponto" aria-label="Foto 7: a varanda" aria-pressed="false"></button>
+            </div>
+            <button type="button" class="slide-seta" data-dir="1" aria-label="Próxima foto">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <a class="capa-rolar" href="#a-casa">
+        <span>Role para conhecer a casa</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5v13m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </section>
 
     <section class="numeros" aria-label="A casa em números">
@@ -236,8 +258,8 @@
         <p class="olho">Preços e disponibilidade</p>
         <h2 id="titulo-precos">Diárias a partir de R$ 775</h2>
         <p>O valor muda conforme a data: feriado e alta temporada saem mais caros, e estadias de uma semana ou de um mês têm desconto. O mínimo é de 2 noites.</p>
-        <p>A casa está ocupada até 12 de dezembro e fica livre a partir de <strong>13/12</strong>. Check-in a partir das 15h, checkout até as 11h.</p>
-        <p>O Réveillon já está reservado (29/12 a 2/1). Para Natal e Carnaval, chame no WhatsApp para ver o que está aberto.</p>
+        <p>Consulte a disponibilidade na agenda aqui embaixo: ela mostra as datas livres e as que já estão reservadas. Check-in a partir das 15h, checkout até as 11h.</p>
+        <p>Para feriados, Réveillon e Carnaval, vale confirmar no WhatsApp antes de fechar.</p>
       </div>
       <div class="cartao-preco">
         <p class="cartao-rotulo">Diárias a partir de</p>
@@ -364,6 +386,10 @@
       <p class="assinatura">Fabio Habib</p>
     </div>
   </footer>
+
+  <a class="barra-zap" id="barra-zap" href="https://wa.me/5513981003679?text=Ol%C3%A1%21%20Quero%20reservar%20a%20Casa%20Azul%20em%20Boi%C3%A7ucanga.%20Quais%20datas%20est%C3%A3o%20livres%3F" target="_blank" rel="noopener">
+    Falar no WhatsApp
+  </a>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
     <button class="lb-fechar" type="button" aria-label="Fechar foto ampliada">×</button>
