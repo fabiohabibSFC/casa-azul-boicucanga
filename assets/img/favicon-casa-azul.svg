@@ -14,7 +14,7 @@
   <path d="M55 27 C54 21 56 18 59 17 C59 21 58 24 55 27 Z" fill="#4a7a48"/>
 
   <!-- parede -->
-  <rect x="13" y="24" width="38" height="21" fill="#1c5a80"/>
+  <rect x="13" y="24" width="38" height="21" fill="#1879a8"/>
   <!-- sacada de tijolinho -->
   <rect x="11" y="33" width="42" height="5" fill="#b06a45"/>
   <!-- telhado -->
@@ -22,9 +22,11 @@
   <path d="M3 24 H61 V28 H3 Z" fill="#5d3722"/>
   <path d="M20 10 H44" stroke="#5d3722" stroke-width="2.2"/>
 
-  <!-- janela e porta -->
-  <rect x="17" y="27" width="12" height="5" fill="#fbf8f1"/>
-  <rect x="18.2" y="28.2" width="9.6" height="2.6" fill="#f4c977"/>
-  <rect x="34" y="28" width="10" height="16" fill="#5d3722"/>
-  <rect x="35.2" y="29.2" width="7.6" height="14.8" fill="#7a4b2e"/>
+  <!-- janela de caixilho vermelho e porta em arco -->
+  <rect x="16" y="26" width="14" height="7" fill="#a83a2c"/>
+  <rect x="17.6" y="27.6" width="4.6" height="3.8" fill="#f4d79a"/>
+  <rect x="23.8" y="27.6" width="4.6" height="3.8" fill="#f4d79a"/>
+  <path d="M33 45 V33 A6 6 0 0 1 45 33 V45 Z" fill="#a83a2c"/>
+  <path d="M34.6 45 V33.6 A4.4 4.4 0 0 1 43.4 33.6 V45 Z" fill="#124a6b"/>
+  <path d="M39 33.6 V45" stroke="#a83a2c" stroke-width="1"/>
 </svg>

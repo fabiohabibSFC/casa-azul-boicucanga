@@ -140,6 +140,9 @@ const cenas = Array.from(document.querySelectorAll(".capa-palco .cena"));
 const prefereCalma = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let quadroPendente = null;
 
+const dicaRolar = document.getElementById("capa-rolar");
+const pontosRolar = dicaRolar ? Array.from(dicaRolar.querySelectorAll(".capa-rolar-pontos i")) : [];
+
 function pintarCapa() {
   quadroPendente = null;
   if (!capa || cenas.length < 2) return;
@@ -147,6 +150,12 @@ function pintarCapa() {
   const percurso = capa.offsetHeight - window.innerHeight;
   const rolagem = Math.min(Math.max(window.scrollY - capa.offsetTop, 0), percurso);
   const posicao = percurso > 0 ? (rolagem / percurso) * (cenas.length - 1) : 0;
+
+  if (dicaRolar) {
+    const atual = Math.round(posicao);
+    pontosRolar.forEach((ponto, i) => ponto.classList.toggle("ativo", i === atual));
+    dicaRolar.classList.toggle("saiu", rolagem > percurso - window.innerHeight * 0.2);
+  }
 
   cenas.forEach((cena, i) => {
     const t = posicao - i; // negativo: ainda vai chegar; positivo: já está saindo

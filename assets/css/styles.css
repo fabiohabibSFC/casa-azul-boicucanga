@@ -1909,108 +1909,6 @@ button.botao {
   padding-bottom: 4vh;
 }
 
-/* ---------- Faixa de seis fotos da casa ---------- */
-
-.galeria-casa {
-  background: #08131d;
-  color: var(--papel);
-  padding: clamp(56px, 9vh, 104px) 0 clamp(8px, 1.4vh, 16px);
-}
-
-.galeria-casa-cabecalho {
-  max-width: var(--largura);
-  margin: 0 auto clamp(24px, 4vh, 48px);
-  padding: 0 max(clamp(20px, 5vw, 64px), calc((100vw - var(--largura)) / 2));
-}
-
-.galeria-casa-cabecalho .olho {
-  color: var(--sol);
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: 700;
-  margin: 0 0 10px;
-}
-
-.galeria-casa-cabecalho h2 {
-  font-family: var(--fonte-titulo);
-  font-size: clamp(1.9rem, 4.4vw, 3.4rem);
-  line-height: 1.04;
-  margin: 0;
-  color: var(--papel);
-}
-
-.foto-grande {
-  position: relative;
-  margin: 0 0 clamp(8px, 1.4vh, 16px);
-  height: clamp(420px, 84svh, 920px);
-  overflow: hidden;
-  background: #0b1a26;
-}
-
-.foto-grande img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transform: scale(1.07);
-  transition: transform 1600ms cubic-bezier(0.2, 0.6, 0.2, 1);
-  will-change: transform;
-}
-
-.foto-grande.visivel img {
-  transform: scale(1);
-}
-
-.foto-grande::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 55%;
-  background: linear-gradient(180deg, rgba(4, 12, 20, 0) 0%, rgba(4, 12, 20, 0.38) 42%, rgba(4, 12, 20, 0.86) 100%);
-  pointer-events: none;
-}
-
-.foto-grande figcaption {
-  position: absolute;
-  left: max(clamp(20px, 5vw, 64px), calc((100vw - var(--largura)) / 2));
-  right: clamp(20px, 5vw, 64px);
-  bottom: clamp(20px, 4vh, 44px);
-  z-index: 3;
-  margin: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  font-family: var(--fonte-titulo);
-  font-size: clamp(1.25rem, 2.6vw, 2.1rem);
-  line-height: 1.1;
-  color: var(--papel);
-  text-shadow: 0 2px 16px rgba(3, 10, 18, 0.75);
-}
-
-.foto-grande figcaption span {
-  font-family: var(--fonte-texto);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: var(--sol);
-}
-
-@media (max-width: 760px) {
-  .foto-grande {
-    height: clamp(360px, 74svh, 640px);
-  }
-
-  .foto-grande figcaption {
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .cena--abertura .cena-conteudo {
-    padding-bottom: 9vh;
-  }
-}
-
 /* ---------- Cena da fachada: texto ao lado do retrato ---------- */
 
 @media (min-width: 861px) {
@@ -2063,212 +1961,6 @@ button.botao {
 
   .cena--retrato .capa-frase {
     max-width: 46ch;
-  }
-}
-
-/* Fotos em pé: aparecem inteiras, em moldura escura, para não perder o enquadramento */
-.foto-grande--alto {
-  background: #08131d;
-}
-
-.foto-grande--alto::before {
-  content: "";
-  position: absolute;
-  inset: -60px;
-  background: var(--foto) center / cover no-repeat;
-  filter: blur(48px) brightness(0.26) saturate(0.9);
-  box-shadow: inset 0 0 240px 120px rgba(4, 12, 20, 0.85);
-  transform: scale(1.1);
-  z-index: 0;
-}
-
-.foto-grande--alto img {
-  z-index: 1;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: auto;
-  max-width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-
-.foto-grande--alto::after {
-  z-index: 2;
-  height: 42%;
-  background: linear-gradient(180deg, rgba(4, 12, 20, 0) 0%, rgba(4, 12, 20, 0.5) 55%, rgba(4, 12, 20, 0.88) 100%);
-}
-
-@media (max-width: 760px) {
-  .cena--abertura .cena-midia img {
-    object-position: 30% 50% !important;
-  }
-
-  .cena--retrato .capa-frase {
-    display: none;
-  }
-}
-
-@media (max-width: 760px) {
-  .foto-grande--alto::before {
-    display: none;
-  }
-
-  .foto-grande--alto img {
-    position: static;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    box-shadow: none;
-  }
-}
-
-/* ---------- Faixa do topo em telas médias: nada de quebrar linha ---------- */
-
-.topo-inner {
-  flex-wrap: nowrap;
-}
-
-.menu,
-.menu a,
-.marca-nome,
-.topo-inner > .botao {
-  white-space: nowrap;
-}
-
-.menu {
-  flex-wrap: nowrap;
-}
-
-@media (min-width: 861px) and (max-width: 1180px) {
-  .topo-inner {
-    gap: 16px;
-  }
-
-  .marca {
-    gap: 10px;
-  }
-
-  .marca-logo {
-    width: 84px;
-  }
-
-  .marca-nome {
-    font-size: 1.55rem;
-  }
-
-  .marca-onde {
-    display: none;
-  }
-
-  .menu {
-    gap: 12px;
-  }
-
-  .menu a {
-    font-size: 0.84rem;
-  }
-
-  .topo-inner > .botao {
-    padding: 11px 18px;
-    font-size: 0.86rem;
-  }
-}
-
-@media (min-width: 861px) and (max-width: 1040px) {
-  .menu,
-  .topo-inner > .botao {
-    display: none;
-  }
-
-  .menu-botao {
-    display: flex;
-  }
-
-  .marca-logo {
-    width: 76px;
-  }
-}
-
-/* ---------- Fotos em pé no computador: legenda à esquerda, foto inteira à direita ---------- */
-
-@media (min-width: 861px) {
-  .foto-grande--alto {
-    display: grid;
-    grid-template-columns: minmax(300px, 34%) 1fr;
-    grid-template-rows: 1fr;
-    align-items: stretch;
-    height: clamp(480px, 84svh, 880px);
-    background: #08131d;
-  }
-
-  .foto-grande--alto::before {
-    inset: 0;
-    background:
-      radial-gradient(70% 80% at 70% 50%, rgba(28, 90, 128, 0.28) 0%, rgba(8, 19, 29, 0) 70%),
-      #0a1622;
-    filter: none;
-    box-shadow: none;
-    transform: none;
-  }
-
-  .foto-grande--alto img {
-    position: static;
-    grid-column: 2;
-    grid-row: 1;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    max-width: none;
-    object-fit: contain;
-    z-index: 1;
-    box-shadow: none;
-    transform: scale(1);
-  }
-
-  .foto-grande--alto.visivel img {
-    transform: scale(1);
-  }
-
-  .foto-grande--alto::after {
-    display: none;
-  }
-
-  .foto-grande--alto figcaption {
-    position: static;
-    grid-column: 1;
-    grid-row: 1;
-    z-index: 3;
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 18px;
-    margin: 0;
-    padding: 48px clamp(24px, 3.4vw, 56px);
-    background: #0a1622;
-    border-right: 1px solid rgba(244, 237, 223, 0.08);
-    font-size: clamp(1.5rem, 2.3vw, 2.3rem);
-    line-height: 1.08;
-    text-shadow: none;
-  }
-
-  .foto-grande--alto figcaption::before {
-    content: "Casa Azul · Boiçucanga";
-    font-family: var(--fonte-texto);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: rgba(244, 237, 223, 0.55);
-  }
-
-  .foto-grande--alto figcaption span {
-    font-size: 0.8rem;
-    letter-spacing: 0.3em;
   }
 }
 
@@ -2466,5 +2158,240 @@ button.botao {
 @media (max-width: 1400px) {
   .marca-onde {
     display: none;
+  }
+}
+
+/* ---------- Faixa de seis fotos da casa: duas por linha ---------- */
+
+.galeria-casa {
+  background: #08131d;
+  color: var(--papel);
+  padding: clamp(56px, 9vh, 104px) clamp(8px, 1.2vw, 16px) clamp(32px, 5vh, 56px);
+}
+
+.galeria-casa-cabecalho {
+  max-width: var(--largura);
+  margin: 0 auto clamp(24px, 4vh, 44px);
+  padding: 0 clamp(8px, 2vw, 24px);
+}
+
+.galeria-casa-cabecalho .olho {
+  color: var(--sol);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.galeria-casa-cabecalho h2 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+  line-height: 1.04;
+  margin: 0;
+  color: var(--papel);
+}
+
+.casa-parede {
+  max-width: 1560px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(8px, 1.1vw, 16px);
+}
+
+.foto-grande {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--raio);
+  aspect-ratio: 4 / 3;
+  background: #0b1a26;
+}
+
+.foto-grande img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.05);
+  transition: transform 1400ms cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.foto-grande.visivel img {
+  transform: scale(1);
+}
+
+.foto-grande::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 58%;
+  background: linear-gradient(180deg, rgba(4, 12, 20, 0) 0%, rgba(4, 12, 20, 0.42) 52%, rgba(4, 12, 20, 0.88) 100%);
+  pointer-events: none;
+}
+
+.foto-grande figcaption {
+  position: absolute;
+  left: clamp(14px, 1.6vw, 24px);
+  right: clamp(14px, 1.6vw, 24px);
+  bottom: clamp(14px, 2vh, 22px);
+  z-index: 3;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.05rem, 1.7vw, 1.6rem);
+  line-height: 1.12;
+  color: var(--papel);
+  text-shadow: 0 2px 14px rgba(3, 10, 18, 0.8);
+}
+
+.foto-grande figcaption span {
+  font-family: var(--fonte-texto);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--sol);
+}
+
+@media (max-width: 760px) {
+  .casa-parede {
+    grid-template-columns: 1fr;
+  }
+
+  .foto-grande {
+    aspect-ratio: 4 / 3;
+  }
+
+  .foto-grande figcaption {
+    font-size: 1.05rem;
+  }
+}
+
+/* ---------- Aviso de rolagem da capa ---------- */
+
+.capa-rolar {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(20px, 4vh, 38px);
+  transform: translateX(-50%);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: rgba(6, 16, 26, 0.4);
+  border: 1px solid rgba(251, 248, 241, 0.3);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  color: var(--papel);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 8px rgba(3, 10, 18, 0.85);
+  transition: opacity 450ms ease, transform 450ms ease;
+}
+
+.capa-rolar:hover {
+  background: rgba(6, 16, 26, 0.62);
+  color: var(--papel);
+}
+
+.capa-rolar.saiu {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 14px);
+}
+
+.capa-rolar-pontos {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.capa-rolar-pontos i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(251, 248, 241, 0.35);
+  transition: background 300ms ease, transform 300ms ease;
+}
+
+.capa-rolar-pontos i.ativo {
+  background: var(--sol);
+  transform: scale(1.3);
+}
+
+.capa-rolar svg {
+  animation: descer 2s ease-in-out infinite;
+}
+
+@media (max-width: 860px) {
+  .capa-rolar {
+    bottom: 82px;
+    padding: 10px 16px;
+    gap: 9px;
+    font-size: 0.78rem;
+  }
+
+  .capa-rolar-texto {
+    font-size: 0;
+  }
+
+  .capa-rolar-texto::after {
+    content: "Deslize para ver a casa";
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capa-rolar svg {
+    animation: none;
+  }
+}
+
+/* ---------- Barra de rolagem discreta ---------- */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(28, 90, 128, 0.55) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(28, 90, 128, 0.45);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 90, 128, 0.72);
+  background-clip: content-box;
+}
+
+.capa-rolar {
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+}
+
+@media (max-width: 860px) {
+  .capa-rolar-texto::after {
+    content: "Deslize";
+  }
+
+  .cena {
+    padding-bottom: 150px;
   }
 }

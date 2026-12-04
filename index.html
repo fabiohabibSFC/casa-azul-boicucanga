@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/full/22-por-do-sol.webp">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5">
 
   <script type="application/ld+json">
   {
@@ -155,10 +155,6 @@
           <p class="olho">Boiçucanga · Litoral Norte · SP</p>
           <p class="cena-titulo cena-titulo--xl">O quintal é<br>grande assim.</p>
         </div>
-        <a class="capa-rolar" href="#casa-aberta">
-          <span>Role para entrar na casa</span>
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5v13m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
       </article>
 
       <article class="cena cena--retrato">
@@ -191,6 +187,12 @@
         <p class="cena-credito">Pôr do sol na praia de Boiçucanga · foto de Julio Szoke</p>
       </article>
       </div>
+
+      <a class="capa-rolar" id="capa-rolar" href="#casa-aberta">
+        <span class="capa-rolar-texto">Role para ver a casa</span>
+        <span class="capa-rolar-pontos" aria-hidden="true"><i></i><i></i><i></i></span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5v13m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </section>
 
     <section class="numeros" aria-label="A casa em números">
@@ -212,12 +214,13 @@
         <h2 id="titulo-galeria-casa">Seis lugares que já são seus</h2>
       </div>
 
-      <figure class="foto-grande foto-grande--alto" style="--foto:url('/assets/img/full/04-piscina.webp')">
+      <div class="casa-parede">
+      <figure class="foto-grande">
         <img src="assets/img/full/04-piscina.webp" width="1200" height="1600" alt="A piscina da casa vista em diagonal, com a escada de acesso" loading="lazy" style="object-position:50% 45%">
         <figcaption><span>01</span> A piscina é só de vocês</figcaption>
       </figure>
 
-      <figure class="foto-grande foto-grande--alto" style="--foto:url('/assets/img/full/03-fachada-gramado.webp')">
+      <figure class="foto-grande">
         <img src="assets/img/full/03-fachada-gramado.webp" width="1200" height="1600" alt="A varanda coberta, o gramado e o estacionamento em frente à casa" loading="lazy" style="object-position:50% 55%">
         <figcaption><span>02</span> Varanda, gramado e estacionamento</figcaption>
       </figure>
@@ -232,7 +235,7 @@
         <figcaption><span>04</span> Cozinha</figcaption>
       </figure>
 
-      <figure class="foto-grande foto-grande--alto" style="--foto:url('/assets/img/full/13-quarto-solteiro.webp')">
+      <figure class="foto-grande">
         <img src="assets/img/full/13-quarto-solteiro.webp" width="960" height="1280" alt="O quarto com a colcha azul, o ventilador de teto e a janela em arco" loading="lazy" style="object-position:50% 55%">
         <figcaption><span>05</span> O quarto da colcha azul</figcaption>
       </figure>
@@ -241,6 +244,7 @@
         <img src="assets/img/full/07-varanda.webp" width="1280" height="960" alt="A varanda da casa, com a porta de entrada e os peixinhos de madeira na parede azul" loading="lazy" style="object-position:50% 55%">
         <figcaption><span>06</span> A varanda, a porta e os peixinhos</figcaption>
       </figure>
+      </div>
     </section>
 
     <section class="secao sabia" id="sabia" aria-labelledby="titulo-sabia">
@@ -577,7 +581,7 @@
     <button class="lb-proximo" type="button" aria-label="Próxima foto">›</button>
   </div>
 
-  <script src="assets/js/main.js?v=3" defer></script>
+  <script src="assets/js/main.js?v=5" defer></script>
   <script src="assets/js/agenda.js" defer></script>
 </body>
 </html>
