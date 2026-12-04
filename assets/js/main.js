@@ -3,10 +3,10 @@
 const fotos = [
   { arquivo: "01-casa-fachada", legenda: "Fachada azul da casa, vista da Rua Guilherme dos Santos" },
   { arquivo: "02-piscina-e-casa", legenda: "A piscina com a casa ao fundo" },
-  { arquivo: "03-fachada-gramado", legenda: "Fachada e o gramado da frente" },
+  { arquivo: "03-fachada-gramado", legenda: "A churrasqueira coberta, no fundo do quintal" },
   { arquivo: "04-piscina", legenda: "Piscina particular, sempre cuidada" },
   { arquivo: "05-gramado-mato", legenda: "Gramado grande, cercado pela mata" },
-  { arquivo: "06-churrasqueira-gramado", legenda: "Churrasqueira e área externa" },
+  { arquivo: "06-churrasqueira-gramado", legenda: "Gramado, estacionamento e a churrasqueira ao fundo" },
   { arquivo: "07-varanda", legenda: "Varanda com rede" },
   { arquivo: "08-sala", legenda: "Sala ampla com TV" },
   { arquivo: "09-sala-jantar", legenda: "Mesa de jantar para o grupo inteiro" },
@@ -17,9 +17,12 @@ const fotos = [
   { arquivo: "14-quarto-extra", legenda: "Quarto solteiro" },
   { arquivo: "15-banheiro-box", legenda: "Banheiro com box" },
   { arquivo: "16-banheiro", legenda: "Um dos quatro banheiros" },
-  { arquivo: "17-praia", legenda: "Praia de Boiçucanga, a poucos minutos da casa" },
-  { arquivo: "18-cachoeira", legenda: "Cachoeira de Boiçucanga" },
-  { arquivo: "19-casa-noite", legenda: "A casa à noite" }
+  { arquivo: "17-praia", legenda: "Praia de Boiçucanga, vista do deck da orla" },
+  { arquivo: "18-cachoeira", legenda: "Cachoeira Samambaiaçu, no Ribeirão de Itu" },
+  { arquivo: "19-casa-noite", legenda: "A casa à noite" },
+  { arquivo: "20-boiçucanga-aerea", legenda: "Boiçucanga vista de cima, com a enseada em ferradura" },
+  { arquivo: "21-enseada", legenda: "A enseada de Boiçucanga e o litoral norte ao fundo" },
+  { arquivo: "22-por-do-sol", legenda: "O pôr do sol na praia de Boiçucanga" }
 ];
 
 const menuBotao = document.querySelector(".menu-botao");
