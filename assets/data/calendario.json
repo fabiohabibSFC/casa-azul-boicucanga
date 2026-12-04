@@ -2,6 +2,15 @@
   "atualizado": "2026-12-04",
   "observacao": "Datas ocupadas somando Airbnb e OLX. Atualizado manualmente a cada reserva nova.",
   "bloqueios": [
-    { "de": "2026-12-01", "ate": "2026-12-12", "origem": "Airbnb" }
+    {
+      "de": "2026-12-01",
+      "ate": "2026-12-12",
+      "origem": "Airbnb"
+    },
+    {
+      "de": "2026-12-29",
+      "ate": "2027-01-01",
+      "origem": "Airbnb (reserva Lucas)"
+    }
   ]
 }

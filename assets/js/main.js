@@ -116,3 +116,58 @@ if ("IntersectionObserver" in window && !reduzirMovimento) {
     observador.observe(alvo);
   });
 }
+
+// Slide da abertura
+const slides = Array.from(document.querySelectorAll(".abertura-foto .slide"));
+const pontos = Array.from(document.querySelectorAll(".slide-ponto"));
+const legendaAbertura = document.getElementById("abertura-legenda");
+const caixaAbertura = document.querySelector(".abertura-foto");
+let slideAtual = 0;
+let relogioSlide = null;
+
+function mostrarSlide(indice) {
+  if (!slides.length) return;
+  slideAtual = (indice + slides.length) % slides.length;
+  slides.forEach((img, i) => img.classList.toggle("ativo", i === slideAtual));
+  pontos.forEach((ponto, i) => {
+    ponto.classList.toggle("ativo", i === slideAtual);
+    ponto.setAttribute("aria-pressed", String(i === slideAtual));
+  });
+  if (legendaAbertura) legendaAbertura.textContent = slides[slideAtual].dataset.legenda || "";
+}
+
+function pararSlide() {
+  if (relogioSlide) {
+    clearInterval(relogioSlide);
+    relogioSlide = null;
+  }
+}
+
+function tocarSlide() {
+  pararSlide();
+  if (reduzirMovimento || slides.length < 2) return;
+  relogioSlide = setInterval(() => mostrarSlide(slideAtual + 1), 5500);
+}
+
+if (slides.length > 1) {
+  pontos.forEach((ponto, i) => {
+    ponto.addEventListener("click", () => {
+      mostrarSlide(i);
+      tocarSlide();
+    });
+  });
+
+  if (caixaAbertura) {
+    caixaAbertura.addEventListener("mouseenter", pararSlide);
+    caixaAbertura.addEventListener("mouseleave", tocarSlide);
+    caixaAbertura.addEventListener("focusin", pararSlide);
+    caixaAbertura.addEventListener("focusout", tocarSlide);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pararSlide();
+    else tocarSlide();
+  });
+
+  tocarSlide();
+}
