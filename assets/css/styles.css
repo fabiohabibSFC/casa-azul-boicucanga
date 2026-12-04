@@ -2125,3 +2125,346 @@ button.botao {
     box-shadow: none;
   }
 }
+
+/* ---------- Faixa do topo em telas médias: nada de quebrar linha ---------- */
+
+.topo-inner {
+  flex-wrap: nowrap;
+}
+
+.menu,
+.menu a,
+.marca-nome,
+.topo-inner > .botao {
+  white-space: nowrap;
+}
+
+.menu {
+  flex-wrap: nowrap;
+}
+
+@media (min-width: 861px) and (max-width: 1180px) {
+  .topo-inner {
+    gap: 16px;
+  }
+
+  .marca {
+    gap: 10px;
+  }
+
+  .marca-logo {
+    width: 84px;
+  }
+
+  .marca-nome {
+    font-size: 1.55rem;
+  }
+
+  .marca-onde {
+    display: none;
+  }
+
+  .menu {
+    gap: 12px;
+  }
+
+  .menu a {
+    font-size: 0.84rem;
+  }
+
+  .topo-inner > .botao {
+    padding: 11px 18px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1040px) {
+  .menu,
+  .topo-inner > .botao {
+    display: none;
+  }
+
+  .menu-botao {
+    display: flex;
+  }
+
+  .marca-logo {
+    width: 76px;
+  }
+}
+
+/* ---------- Fotos em pé no computador: legenda à esquerda, foto inteira à direita ---------- */
+
+@media (min-width: 861px) {
+  .foto-grande--alto {
+    display: grid;
+    grid-template-columns: minmax(300px, 34%) 1fr;
+    grid-template-rows: 1fr;
+    align-items: stretch;
+    height: clamp(480px, 84svh, 880px);
+    background: #08131d;
+  }
+
+  .foto-grande--alto::before {
+    inset: 0;
+    background:
+      radial-gradient(70% 80% at 70% 50%, rgba(28, 90, 128, 0.28) 0%, rgba(8, 19, 29, 0) 70%),
+      #0a1622;
+    filter: none;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .foto-grande--alto img {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-width: none;
+    object-fit: contain;
+    z-index: 1;
+    box-shadow: none;
+    transform: scale(1);
+  }
+
+  .foto-grande--alto.visivel img {
+    transform: scale(1);
+  }
+
+  .foto-grande--alto::after {
+    display: none;
+  }
+
+  .foto-grande--alto figcaption {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 3;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    margin: 0;
+    padding: 48px clamp(24px, 3.4vw, 56px);
+    background: #0a1622;
+    border-right: 1px solid rgba(244, 237, 223, 0.08);
+    font-size: clamp(1.5rem, 2.3vw, 2.3rem);
+    line-height: 1.08;
+    text-shadow: none;
+  }
+
+  .foto-grande--alto figcaption::before {
+    content: "Casa Azul · Boiçucanga";
+    font-family: var(--fonte-texto);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(244, 237, 223, 0.55);
+  }
+
+  .foto-grande--alto figcaption span {
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+  }
+}
+
+/* ---------- Contato ---------- */
+
+.contato {
+  background: linear-gradient(180deg, #0c2032 0%, #10263c 60%, #0a1a29 100%);
+  color: var(--papel);
+  padding: clamp(64px, 9vh, 112px) 0 clamp(64px, 9vh, 104px);
+  text-align: center;
+}
+
+.contato-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.contato .olho {
+  color: var(--sol);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+.contato h2 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  line-height: 1.04;
+  margin: 0 0 20px;
+  color: var(--papel);
+}
+
+.contato p {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: rgba(251, 248, 241, 0.78);
+  margin: 0 auto 26px;
+  max-width: 52ch;
+}
+
+.telefone {
+  display: inline-block;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  color: var(--papel);
+  text-decoration: none;
+  border-bottom: 2px solid var(--sol);
+  padding-bottom: 6px;
+  margin-bottom: 30px;
+  letter-spacing: 0.01em;
+}
+
+.telefone:hover {
+  color: var(--sol);
+}
+
+.contato-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.contato-obs {
+  font-size: 0.86rem;
+  color: rgba(251, 248, 241, 0.55) !important;
+  margin: 0 !important;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  background: #081521;
+  color: rgba(251, 248, 241, 0.68);
+  padding: 40px 0 44px;
+  font-size: 0.86rem;
+  border-top: 1px solid rgba(244, 237, 223, 0.1);
+}
+
+.rodape-inner {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rodape p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.rodape-marca {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  color: var(--papel);
+  margin-bottom: 4px !important;
+}
+
+.rodape a {
+  color: rgba(251, 248, 241, 0.85);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(251, 248, 241, 0.25);
+}
+
+.rodape a:hover {
+  color: var(--sol);
+  border-bottom-color: var(--sol);
+}
+
+.assinatura {
+  font-size: 0.78rem;
+  color: rgba(251, 248, 241, 0.42) !important;
+  letter-spacing: 0.06em;
+}
+
+/* Texto de busca: fica no código para quem procura, sem aparecer na tela */
+.termos {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.termos-titulo,
+.termos p:last-child {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+/* ---------- A casa: fotos maiores ---------- */
+
+.casa-fotos {
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.casa-fotos img {
+  width: 100%;
+  height: clamp(210px, 25vh, 300px);
+  object-fit: cover;
+}
+
+.casa-fotos img:first-child {
+  margin-top: 0;
+}
+
+.casa-fotos img:last-child {
+  width: 84%;
+  margin-left: auto;
+}
+
+@media (max-width: 860px) {
+  .casa-fotos img {
+    height: 220px;
+  }
+
+  .casa-fotos img:last-child {
+    width: 100%;
+  }
+}
+
+/* A última foto da galeria fecha a parede de fotos, como um painel panorâmico */
+.galeria li:last-child {
+  grid-column: span 4;
+}
+
+.galeria li:last-child img {
+  aspect-ratio: 21 / 8;
+}
+
+@media (max-width: 860px) {
+  .galeria li:last-child {
+    grid-column: span 2;
+  }
+
+  .galeria li:last-child img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* O subtítulo longo da marca só aparece em telas bem largas */
+@media (max-width: 1400px) {
+  .marca-onde {
+    display: none;
+  }
+}
