@@ -150,6 +150,25 @@ As duas primeiras são as que mudam o resultado comercial: são elas que decidem
 
 ---
 
+## Correções aplicadas em 6 de dezembro
+
+Todas as correções das prioridades 1 a 6 entraram no site e estão publicadas (versão `?v=8`, commit `c04b4b4`). A tabela abaixo mostra o antes e o depois medidos com o mesmo método desta avaliação.
+
+| Achado | Antes | Depois | Como foi feito |
+|---|---|---|---|
+| Capa em celular de tela curta | Foto espremida a 46% da tela e texto por cima | Foto em faixa de 25 a 28% da altura, texto logo abaixo, frase limitada a 4 linhas e "Deslize" sempre visível | As duas cenas viraram coluna no celular; em telas de até 740 px de altura, o olho e a lista de comodidades saem de cena |
+| Texto encostando na foto na abertura do sol | Texto sobre o pôr do sol sem respiro | Foto em faixa com preenchimento total e texto abaixo | Mesma regra, com `object-fit: cover` para a foto ocupar a faixa inteira |
+| Contraste de três textos dourados | 4,43:1 (abaixo do mínimo de 4,5:1) | 5,4:1 na marca, 6,1:1 no "Você sabia?" e 6,5:1 na assinatura | Tom do dourado escurecido de #9a6a1f para #8a5d1f e verde mais fechado |
+| Subtítulo antes do título principal | Slogan em `<h2>` acima do `<h1>` | O `<h1>` "Casa Azul em Boiçucanga" é o primeiro título da página | O slogan virou parágrafo com o mesmo desenho tipográfico |
+| Peso das fotos | 4,82 MB no total; LCP de 4,66 s em 4G lento e 16,22 s em 3G | 1,96 MB; LCP de 1,80 s em 4G lento e 4,32 s em 3G | Fotos recomprimidas para 1000 px e versões de 800 px em WebP, escolhidas pelo `srcset` |
+| Sinais de SEO | Sem canonical; imagem de compartilhamento apontando para o arquivo local | Canonical e imagem de compartilhamento no endereço definitivo | Duas linhas no `<head>` |
+| Alvos de toque do rodapé | Links de 20 px de altura | 33 px, com espaçamento extra entre as linhas | Área de clique ampliada sem mudar o desenho |
+| CSS acumulado | 2.741 linhas com blocos repetidos no fim | 2.739 linhas, ainda com repetição | A consolidação foi testada e conferida por comparação de estilo computado (43 seletores em três larguras, nenhuma diferença), mas ficou para a próxima rodada: sem ganho de peso perceptível depois da compressão, não valia arriscar uma regressão às vésperas da publicação |
+
+O axe-core, rodado de novo no site local, não aponta mais nenhuma violação de contraste no celular, e o painel de reserva continua sem estouro nas três larguras. A barra do WhatsApp, que antes aparecia por cima da capa, agora entra só depois que a capa termina.
+
+---
+
 ## Auditoria de habilidades aplicadas
 
 | Habilidade | Classificação | Contribuição | Situação |
