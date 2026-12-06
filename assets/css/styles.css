@@ -759,7 +759,6 @@ p {
 
 /* ---------- Números ---------- */
 
-
 .numeros {
   background: var(--areia);
   border-bottom: 1px solid var(--linha);
@@ -2551,5 +2550,191 @@ html {
 
   .cena--quadro .cena-conteudo {
     max-width: 440px;
+  }
+}
+
+/* Contraste WCAG AA nos três textos pequenos (5,4:1 e 6,5:1) */
+.marca-local,
+.topo.compacto .marca-local {
+  color: #8a5d1f;
+}
+
+.lugares-cabecalho > .olho {
+  color: #3f6650;
+}
+
+.assinatura {
+  color: rgba(251, 248, 241, 0.62) !important;
+}
+
+/* Alvos de toque confortáveis no rodapé (mínimo 32px de altura) */
+.rodape a {
+  display: inline-block;
+  padding: 6px 2px;
+  margin: -6px 0;
+  min-height: 32px;
+  line-height: 20px;
+  vertical-align: middle;
+}
+
+.rodape p {
+  line-height: 2.1;
+}
+
+/* ---------- Capa no celular: foto em faixa, texto sempre abaixo ---------- */
+
+@media (max-width: 860px) {
+  .cena--retrato,
+  .cena--quadro {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--topo) 0 0;
+  }
+
+  .cena--retrato .cena-midia,
+  .cena--quadro .cena-midia {
+    position: relative;
+    inset: auto;
+    order: 1;
+    flex: 0 0 auto;
+  }
+
+  .cena--retrato .cena-midia {
+    height: clamp(160px, 28svh, 300px);
+  }
+
+  .cena--quadro .cena-midia {
+    height: clamp(150px, 25svh, 280px);
+  }
+
+  .cena--retrato .cena-midia img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    transform: none;
+  }
+
+  .cena--quadro .cena-midia img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    object-fit: cover;
+    object-position: 50% 55%;
+    box-shadow: none;
+  }
+
+  .cena--retrato .cena-veu,
+  .cena--quadro .cena-veu {
+    display: none;
+  }
+
+  .cena--retrato .cena-conteudo,
+  .cena--quadro .cena-conteudo {
+    order: 2;
+    flex: 1 1 auto;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 16px 22px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cena--quadro .cena-conteudo {
+    padding-bottom: 84px;
+  }
+
+  .cena--quadro .cena-credito {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .cena--retrato .cena-midia {
+    height: clamp(150px, 26svh, 280px);
+  }
+
+  .cena--retrato .cena-conteudo {
+    min-height: 0;
+    overflow: hidden;
+    gap: 0;
+  }
+}
+
+/* Telas de celular com pouca altura: o texto encurta para caber com a foto */
+@media (max-width: 860px) and (max-height: 740px) {
+  .cena--retrato .cena-conteudo .olho {
+    display: none;
+  }
+
+  .cena--retrato .capa-h1,
+  .cena--retrato h1 {
+    font-size: clamp(1.7rem, 7.4vw, 2.2rem);
+    margin-bottom: 10px;
+  }
+
+  .cena--retrato .capa-frase {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    margin-bottom: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .cena--retrato .capa-acoes {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .cena--retrato .botao {
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
+
+  .cena--retrato .capa-detalhe {
+    font-size: 0.78rem;
+    padding-top: 10px;
+  }
+
+  .cena--quadro .cena-titulo--xl {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+  }
+
+  .cena--quadro .cena-frase {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 860px) and (max-height: 740px) {
+  .cena--retrato .capa-detalhe {
+    display: none;
+  }
+
+  .cena--retrato .cena-conteudo {
+    padding-bottom: 72px;
+  }
+}
+
+@media (max-width: 860px) {
+  .cena--retrato .cena-conteudo {
+    padding-bottom: 64px;
+  }
+
+  .cena--retrato .capa-frase {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }

@@ -213,8 +213,10 @@ if ("IntersectionObserver" in window && secoes.length) {
 const barraZap = document.getElementById("barra-zap");
 
 if (barraZap) {
+  // Só aparece quando a capa termina: dentro dela já existe o botão de reserva
   const olharBarra = () => {
-    barraZap.classList.toggle("visivel", window.scrollY > window.innerHeight * 0.75);
+    const fimCapa = capa ? capa.offsetTop + capa.offsetHeight - window.innerHeight * 0.6 : window.innerHeight * 0.75;
+    barraZap.classList.toggle("visivel", window.scrollY > fimCapa);
   };
   window.addEventListener("scroll", olharBarra, { passive: true });
   olharBarra();
