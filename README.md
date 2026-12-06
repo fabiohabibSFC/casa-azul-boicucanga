@@ -23,3 +23,11 @@ O iCal do Airbnb se atualiza sozinho quando entra reserva na plataforma, então 
 ## Desenvolvimento
 
 O servidor local é `python3 -m http.server 3000 --bind 0.0.0.0`. A publicação usa saída estática com o diretório do projeto como raiz.
+
+## Relatório de avaliação (dezembro de 2026)
+
+A avaliação de experiência, acessibilidade, desempenho e SEO está em `docs/relatorio-avaliacao-dez-2026.pdf`, com a versão editável em `docs/relatorio-avaliacao-dez-2026.md` e as medições brutas em `docs/medicoes-dez-2026.json`.
+
+Resumo: em banda larga o site carrega em 1,7 s e a maior imagem aparece em 0,88 s, sem erro de JavaScript e sem estouro horizontal de 320 a 1920 px. Ficaram pendentes, aguardando aprovação: a capa em telas de até 720 px de altura (375×667), o peso das fotos (LCP de 4,66 s em 4G lento), o contraste de três textos dourados, a ordem dos títulos e a tag canonical.
+
+Observação: a página inicial hoje não mostra preços, datas nem mínimo de noites — essas informações ficam no diálogo de reserva, e o texto da seção de agenda acima descreve a versão anterior do site.

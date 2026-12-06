@@ -1,0 +1,45 @@
+{
+ "data": "2026-12-05",
+ "url": "https://casaazul.manus.space/",
+ "versao": "v=7",
+ "carregamento_s": 1.71,
+ "vitals_banda_larga": {
+  "lcp": 884,
+  "cls": 0.002,
+  "fcp": 780,
+  "ttfb": 344.2
+ },
+ "lcp_rede_emulada": {
+  "4g_lento_1.6mbps": 4.66,
+  "3g_750kbps": 16.22
+ },
+ "requisicoes_primeiro_carregamento": 16,
+ "peso_primeiro_carregamento_kb": 2116,
+ "peso_pagina_inteira_kb": 6013,
+ "peso_imagens_kb": 5745,
+ "estrutura": {
+  "imagens": 44,
+  "sem_alt": 0,
+  "links": 39,
+  "links_sem_texto": 0,
+  "jsonld": 2,
+  "h1": [
+   "Casa Azulem Boiçucanga"
+  ]
+ },
+ "acessibilidade": {
+  "axe_violacoes": [
+   "color-contrast (3 elementos, 4.43:1)"
+  ],
+  "alvos_menores_44px": 18
+ },
+ "larguras_testadas": [
+  "320x640",
+  "375x667",
+  "768x1024",
+  "1280x800",
+  "1920x1080"
+ ],
+ "estouro_horizontal": "nenhum",
+ "zoom_200": "sem estouro"
+}
