@@ -2738,3 +2738,36 @@ html {
     overflow: hidden;
   }
 }
+
+/* regras de diária no painel de reserva */
+.reserva-regras {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.reserva-regras li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+
+.reserva-regras li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sol);
+}
+
+.reserva-regras strong {
+  color: var(--texto);
+  font-weight: 600;
+}
