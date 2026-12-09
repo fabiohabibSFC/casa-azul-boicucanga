@@ -1260,10 +1260,94 @@ p {
   display: block;
 }
 
+.local-mapa iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra);
+  display: block;
+  background: var(--areia);
+}
+
 .local-mapa-nota {
   font-size: 0.82rem;
   color: var(--texto-suave);
   margin: 10px 0 0;
+}
+
+.local-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 0;
+}
+
+/* Distâncias até as praias */
+
+.grade-distancias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 12px;
+}
+
+.grade-distancias li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "nome nome"
+    "km min";
+  align-items: baseline;
+  gap: 6px 10px;
+  padding: 16px 18px;
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+}
+
+.grade-distancias li.destaque {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--branco);
+}
+
+.distancia-nome {
+  grid-area: nome;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.distancia-km {
+  grid-area: km;
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--azul);
+}
+
+.grade-distancias li.destaque .distancia-km {
+  color: var(--sol);
+}
+
+.distancia-min {
+  grid-area: min;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.grade-distancias li.destaque .distancia-min {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.distancias-nota {
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+  margin: 16px 0 0;
 }
 
 /* Arredores */
