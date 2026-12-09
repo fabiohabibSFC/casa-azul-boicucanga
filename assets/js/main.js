@@ -357,3 +357,70 @@ if (quadrosTour.length && passosTour.length) {
     videoTour.addEventListener("pause", () => botaoVideoTour.setAttribute("aria-label", "Reproduzir o vídeo da chegada"));
   }
 }
+
+// Mapa da vizinhança: casa, cachoeira e mercado, sem os pontos do Google
+const areaMapa = document.querySelector(".mapa-local");
+
+if (areaMapa && window.L) {
+  const montarMapa = () => {
+    if (areaMapa.dataset.pronto) return;
+    areaMapa.dataset.pronto = "1";
+
+    const casa = [-23.7730, -45.6071];
+    const cachoeira = [-23.76296, -45.60664];
+    const mercado = [-23.7726, -45.6004];
+
+    const mapa = L.map(areaMapa, {
+      scrollWheelZoom: false,
+      zoomControl: true,
+      attributionControl: true,
+    });
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      subdomains: "abc",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+    }).addTo(mapa);
+
+    const pino = (cor) => L.divIcon({
+      className: "",
+      html: '<span class="pino-mapa pino-' + cor + '"></span>',
+      iconSize: [15, 15],
+      iconAnchor: [7.5, 7.5],
+    });
+
+    const etiqueta = (texto, lado) => ({
+      permanent: true,
+      direction: lado,
+      className: "etiqueta-mapa",
+      offset: lado === "right" ? [10, 0] : lado === "left" ? [-10, 0] : [0, -12],
+    });
+
+    L.polyline([casa, cachoeira], { color: "#2f8fd6", weight: 2, dashArray: "5 6", opacity: 0.75 }).addTo(mapa);
+    L.polyline([casa, mercado], { color: "#2f9e63", weight: 2, dashArray: "5 6", opacity: 0.75 }).addTo(mapa);
+
+    L.marker(casa, { icon: pino("casa") }).addTo(mapa)
+      .bindTooltip("Casa Azul", etiqueta("Casa Azul", "bottom"));
+    L.marker(cachoeira, { icon: pino("agua") }).addTo(mapa)
+      .bindTooltip("Cachoeira da Pedra Lisa", etiqueta("Cachoeira da Pedra Lisa", "right"));
+    L.marker(mercado, { icon: pino("mercado") }).addTo(mapa)
+      .bindTooltip("Mercado Oliveira", etiqueta("Mercado Oliveira", "right"));
+
+    mapa.fitBounds([casa, cachoeira, mercado], { padding: [30, 30] });
+    setTimeout(() => mapa.invalidateSize(), 300);
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observaMapa = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          montarMapa();
+          observaMapa.disconnect();
+        }
+      });
+    }, { rootMargin: "200px" });
+    observaMapa.observe(areaMapa);
+  } else {
+    montarMapa();
+  }
+}
