@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Casa Azul · 16 fotos novas para o Airbnb</title>
+<meta name="theme-color" content="#08131d">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon-casa-azul.svg?v=2">
+<style>
+  :root{
+    --fundo:#08131d; --fundo2:#0a1a26; --papel:#fbf8f1; --sol:#e3a03b;
+    --raio:12px; --largura:760px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--fundo); color:var(--papel);
+    font-family:"Inter","Helvetica Neue",Arial,sans-serif; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  header{
+    padding:28px 20px 20px; border-bottom:1px solid rgba(251,248,241,.12);
+    background:linear-gradient(180deg,#0d2231,#08131d);
+  }
+  .envelope{max-width:var(--largura); margin:0 auto}
+  .selo{
+    display:inline-block; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--sol); border:1px solid rgba(227,160,59,.45); border-radius:999px;
+    padding:4px 12px; margin-bottom:14px;
+  }
+  h1{font-size:clamp(1.45rem,5vw,2rem); line-height:1.2; margin:0 0 8px; font-weight:650}
+  header p{margin:0; color:rgba(251,248,241,.75); font-size:.98rem}
+  main{max-width:var(--largura); margin:0 auto; padding:22px 20px 60px}
+  .passos{counter-reset:p; list-style:none; padding:0; margin:0 0 26px}
+  .passos li{
+    counter-increment:p; position:relative; padding:12px 14px 12px 52px;
+    background:var(--fundo2); border-radius:var(--raio); margin-bottom:10px;
+    font-size:.96rem;
+  }
+  .passos li::before{
+    content:counter(p); position:absolute; left:14px; top:12px;
+    width:26px; height:26px; border-radius:50%; background:var(--sol); color:#1a1206;
+    font-weight:700; font-size:.85rem; display:grid; place-items:center;
+  }
+  .baixar{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    background:var(--sol); color:#1a1206; text-decoration:none; font-weight:700;
+    padding:16px 20px; border-radius:var(--raio); font-size:1rem; margin-bottom:8px;
+    text-align:center;
+  }
+  .baixar:active{transform:scale(.99)}
+  .nota{font-size:.84rem; color:rgba(251,248,241,.6); margin:0 0 34px; text-align:center}
+  h2{
+    font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--sol);
+    margin:0 0 14px; font-weight:600;
+  }
+  .grade{display:grid; gap:16px}
+  figure{margin:0; background:var(--fundo2); border-radius:var(--raio); overflow:hidden}
+  figure img{display:block; width:100%; height:auto}
+  figcaption{
+    display:flex; align-items:center; gap:10px; padding:10px 12px; font-size:.9rem;
+  }
+  .num{
+    flex:none; width:26px; height:26px; border-radius:6px; background:rgba(227,160,59,.16);
+    color:var(--sol); font-weight:700; font-size:.82rem; display:grid; place-items:center;
+  }
+  figcaption a{margin-left:auto; color:rgba(251,248,241,.7); font-size:.82rem; text-decoration:none; border-bottom:1px solid rgba(251,248,241,.25)}
+  .capa{outline:2px solid var(--sol); outline-offset:-2px}
+  .capa figcaption::after{
+    content:"capa"; font-size:.7rem; text-transform:uppercase; letter-spacing:.1em;
+    color:#1a1206; background:var(--sol); border-radius:4px; padding:2px 6px;
+  }
+  .capa figcaption a{order:-1; margin-left:auto}
+  footer{max-width:var(--largura); margin:0 auto; padding:0 20px 50px; font-size:.82rem; color:rgba(251,248,241,.55)}
+  footer a{color:rgba(251,248,241,.75)}
+  @media(min-width:640px){
+    .grade{grid-template-columns:1fr 1fr}
+    .capa{grid-column:1 / -1}
+    .grade figure img{max-height:72vh; width:auto; max-width:100%; margin:0 auto}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="envelope">
+    <span class="selo">Casa Azul · Boiçucanga</span>
+    <h1>As 16 fotos novas, prontas para o Airbnb</h1>
+    <p>Fachada, piscina, varanda, salas, cozinha, quartos e os três banheiros — já com sol, placa borrada e sem distorção.</p>
+  </div>
+</header>
+
+<main>
+  <ol class="passos">
+    <li>Toque em <strong>Baixar as 16 fotos</strong>. O arquivo chega na pasta de downloads do celular.</li>
+    <li>No app do Airbnb: <strong>Anúncios → Casa azul → Tour por fotos → + → Enviar fotos</strong>.</li>
+    <li>Escolha as 16 (a <strong>01 é a fachada</strong>, que deve ficar como capa) e confirme o envio.</li>
+  </ol>
+
+  <a class="baixar" href="casa-azul-airbnb-16-fotos.zip" download>
+    Baixar as 16 fotos (zip, 5 MB)
+  </a>
+  <p class="nota">Dá para salvar também uma por uma: toque na foto para abrir em tamanho real e segure para “Salvar imagem”.</p>
+
+  <h2>Na ordem em que devem entrar</h2>
+  <div class="grade" id="grade"></div>
+</main>
+
+<footer>
+  Página de apoio ao anúncio. O site público da casa está em
+  <a href="../">casaazul.manus.space</a>.
+</footer>
+
+<script>
+  const fotos = [
+    ["01-fachada-jardim.jpg", "Fachada azul, jardim e entrada", 900, 1600],
+    ["02-piscina.jpg", "Piscina particular e gramado", 1200, 1600],
+    ["03-varanda.jpg", "Varanda com rede", 1200, 1600],
+    ["04-sala-panorama.jpg", "Sala ampla, panorama", 1280, 960],
+    ["05-sala-sofa.jpg", "Sala de estar", 1280, 960],
+    ["06-cozinha.jpg", "Cozinha completa", 1280, 960],
+    ["07-terraco.jpg", "Terraço e churrasqueira", 1200, 1600],
+    ["08-quarto-casal.jpg", "Quarto com cama de casal", 960, 1280],
+    ["09-quarto-duas-camas.jpg", "Quarto com duas camas", 1280, 960],
+    ["10-banheiro-box.jpg", "Banheiro com box de vidro", 960, 1280],
+    ["11-banheiro-maior.jpg", "Banheiro maior, acesso amplo", 960, 1280],
+    ["12-banheiro-pia.jpg", "Banheiro, pia e espelho", 960, 1280],
+    ["13-sala-janela.jpg", "Sala, janela para o jardim", 1280, 960],
+    ["14-hall.jpg", "Hall de entrada", 960, 1280],
+    ["15-porta-de-entrada.jpg", "Porta de entrada", 1200, 1600],
+    ["16-chegada.jpg", "Chegada, vista da rua", 1200, 1600]
+  ];
+  const grade = document.getElementById("grade");
+  fotos.forEach(([arquivo, legenda, w, h], i) => {
+    const n = String(i + 1).padStart(2, "0");
+    const f = document.createElement("figure");
+    if (i === 0) f.className = "capa";
+    f.innerHTML =
+      '<a href="fotos/' + arquivo + '" target="_blank" rel="noopener">' +
+        '<img src="fotos/' + arquivo + '" alt="' + legenda + '" loading="' + (i < 2 ? "eager" : "lazy") + '" width="' + w + '" height="' + h + '">' +
+      '</a>' +
+      '<figcaption><span class="num">' + n + '</span><span>' + legenda + '</span>' +
+      '<a href="fotos/' + arquivo + '" download>Abrir</a></figcaption>';
+    grade.appendChild(f);
+  });
+</script>
+</body>
+</html>
