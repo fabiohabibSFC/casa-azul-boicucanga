@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/full/22-por-do-sol.webp">
-  <link rel="stylesheet" href="assets/css/styles.css?v=14">
+  <link rel="stylesheet" href="assets/css/styles.css?v=15">
 
   <script type="application/ld+json">
   {
@@ -257,111 +257,78 @@
 
     <section class="tour" id="tour" aria-labelledby="titulo-tour">
       <div class="tour-cabecalho">
-        <div class="tour-topo">
-          <div class="tour-texto">
-            <p class="olho">O caminho até a rede</p>
-            <h2 id="titulo-tour">Chegando na casa, passo a passo</h2>
-            <p class="tour-sub">Do portão à piscina, na ordem em que você vai ver tudo no primeiro dia.</p>
-          </div>
-          <figure class="tour-video">
-            <video id="video-chegada" src="assets/video/chegada.mp4" poster="assets/img/full/24-fachada-jardim-800.webp" muted loop playsinline preload="none" width="640" height="1148" aria-label="Vídeo curto da chegada: o carro no gramado, a fachada azul da casa e a piscina"></video>
-            <button class="tour-video-botao" type="button" data-video-toggle aria-label="Pausar o vídeo da chegada" hidden>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-            </button>
-            <figcaption>A chegada, em dez segundos: o carro, o gramado e a piscina.</figcaption>
-          </figure>
-        </div>
+        <p class="olho">O caminho até a rede</p>
+        <h2 id="titulo-tour">Chegando na casa, passo a passo</h2>
+        <p class="tour-sub">Role a página: o vídeo e as fotos trocam sozinhos conforme você desce, do portão até a piscina.</p>
       </div>
 
-      <ol class="tour-lista">
-        <li class="passo">
-          <figure class="passo-foto">
-            <img src="assets/img/full/23-chegada.webp" srcset="assets/img/full/23-chegada-800.webp 600w, assets/img/full/23-chegada.webp 750w" sizes="(max-width: 760px) 92vw, 42vw" width="750" height="1000" alt="O carro parado no estacionamento coberto, ao lado da varanda com rede" loading="lazy">
-          </figure>
-          <div class="passo-texto">
+      <div class="tour-palco">
+        <div class="tour-midia" aria-hidden="true">
+          <div class="tour-quadro" data-passo="0">
+            <video src="assets/video/chegada.mp4" poster="assets/img/full/24-fachada-jardim-800.webp" muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="tour-quadro" data-passo="1"><img src="assets/img/full/23-chegada.webp" alt=""></div>
+          <div class="tour-quadro" data-passo="2"><img src="assets/img/full/24-fachada-jardim.webp" alt=""></div>
+          <div class="tour-quadro" data-passo="3"><img src="assets/img/full/25-varanda-frente.webp" alt=""></div>
+          <div class="tour-quadro" data-passo="4"><img src="assets/img/full/26-porta-entrada.webp" alt=""></div>
+          <div class="tour-quadro" data-passo="5"><img src="assets/img/full/27-sala.webp" alt=""></div>
+          <div class="tour-quadro" data-passo="6"><img src="assets/img/full/28-cozinha.webp" alt=""></div>
+          <div class="tour-quadro" data-passo="7"><img src="assets/img/full/29-terraco.webp" alt=""></div>
+          <div class="tour-quadro" data-passo="8"><img src="assets/img/full/30-piscina.webp" alt=""></div>
+          <p class="tour-contador"><span data-contador>01</span> / 09</p>
+          <button class="tour-video-botao" type="button" data-video-toggle aria-label="Pausar o vídeo da chegada" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
+        </div>
+
+        <ol class="tour-lista">
+          <li class="passo" data-passo="0">
             <p class="passo-num">01</p>
-            <h3>O carro para debaixo da cobertura</h3>
-            <p>Você entra pela Rua Guilherme dos Santos e já para na sombra: o estacionamento é coberto, em frente à casa, para dois carros.</p>
-          </div>
-        </li>
-
-        <li class="passo">
-          <figure class="passo-foto">
-            <img src="assets/img/full/24-fachada-jardim.webp" srcset="assets/img/full/24-fachada-jardim-800.webp 600w, assets/img/full/24-fachada-jardim.webp 750w" sizes="(max-width: 760px) 92vw, 42vw" width="750" height="1000" alt="A fachada azul da casa vista do gramado, com a sacada de tijolo e as janelas vermelhas" loading="lazy">
-          </figure>
-          <div class="passo-texto">
+            <h3>A chegada, em dez segundos</h3>
+            <p>O carro entra pela Rua Guilherme dos Santos e para na sombra, em frente à fachada azul. No fim do vídeo a câmera já mostra a piscina.</p>
+          </li>
+          <li class="passo" data-passo="1">
             <p class="passo-num">02</p>
-            <h3>A fachada azul, do gramado</h3>
-            <p>É o primeiro susto bom: a casa inteira azul, o telhado de barro, a sacada de tijolinho e o gramado descendo até a cerca da mata.</p>
-          </div>
-        </li>
-
-        <li class="passo">
-          <figure class="passo-foto">
-            <img src="assets/img/full/25-varanda-frente.webp" srcset="assets/img/full/25-varanda-frente-800.webp 600w, assets/img/full/25-varanda-frente.webp 750w" sizes="(max-width: 760px) 92vw, 42vw" width="750" height="1000" alt="A varanda da frente da casa, com os pilares de madeira e a rede armada" loading="lazy">
-          </figure>
-          <div class="passo-texto">
+            <h3>O carro para debaixo da cobertura</h3>
+            <p>O estacionamento é coberto, em frente à casa, para dois carros. Da rede você vê quem chega.</p>
+          </li>
+          <li class="passo" data-passo="2">
             <p class="passo-num">03</p>
+            <h3>A fachada azul, do gramado</h3>
+            <p>A casa inteira azul, o telhado de barro, a sacada de tijolinho e o gramado descendo até a cerca da mata.</p>
+          </li>
+          <li class="passo" data-passo="3">
+            <p class="passo-num">04</p>
             <h3>A varanda da frente</h3>
             <p>A varanda corre a fachada toda, com pé-direito alto, rede armada e o vento de mar passando de um lado para o outro.</p>
-          </div>
-        </li>
-
-        <li class="passo">
-          <figure class="passo-foto">
-            <img src="assets/img/full/26-porta-entrada.webp" srcset="assets/img/full/26-porta-entrada-800.webp 600w, assets/img/full/26-porta-entrada.webp 750w" sizes="(max-width: 760px) 92vw, 42vw" width="750" height="1000" alt="A porta de entrada aberta, mostrando o piso da sala e o corredor dos quartos" loading="lazy">
-          </figure>
-          <div class="passo-texto">
-            <p class="passo-num">04</p>
+          </li>
+          <li class="passo" data-passo="4">
+            <p class="passo-num">05</p>
             <h3>A porta de entrada</h3>
             <p>A porta é sempre aberta para a varanda. Daqui você já vê a sala, a mesa comprida e o corredor que leva aos quartos.</p>
-          </div>
-        </li>
-
-        <li class="passo">
-          <figure class="passo-foto">
-            <img src="assets/img/full/27-sala.webp" srcset="assets/img/full/27-sala-800.webp 600w, assets/img/full/27-sala.webp 750w" sizes="(max-width: 760px) 92vw, 42vw" width="750" height="1000" alt="A sala com o sofá, a televisão e a janela em arco de vidro colorido" loading="lazy">
-          </figure>
-          <div class="passo-texto">
-            <p class="passo-num">05</p>
+          </li>
+          <li class="passo" data-passo="5">
+            <p class="passo-num">06</p>
             <h3>A sala</h3>
             <p>Sofá, televisão, janela em arco e a mesa grande logo ao lado. É onde todo mundo acaba sentando depois da praia.</p>
-          </div>
-        </li>
-
-        <li class="passo">
-          <figure class="passo-foto">
-            <img src="assets/img/full/28-cozinha.webp" srcset="assets/img/full/28-cozinha-800.webp 600w, assets/img/full/28-cozinha.webp 750w" sizes="(max-width: 760px) 92vw, 42vw" width="750" height="1000" alt="A cozinha da casa, com geladeira, fogão, forno e a parede azul" loading="lazy">
-          </figure>
-          <div class="passo-texto">
-            <p class="passo-num">06</p>
+          </li>
+          <li class="passo" data-passo="6">
+            <p class="passo-num">07</p>
             <h3>A cozinha</h3>
             <p>Geladeira, fogão, forno, micro-ondas e utensílio completo, com a parede azul que veio junto com a casa.</p>
-          </div>
-        </li>
-
-        <li class="passo">
-          <figure class="passo-foto">
-            <img src="assets/img/full/29-terraco.webp" srcset="assets/img/full/29-terraco-800.webp 600w, assets/img/full/29-terraco.webp 750w" sizes="(max-width: 760px) 92vw, 42vw" width="750" height="1000" alt="O terraço coberto com teto de madeira, olhando para a piscina e para a mata" loading="lazy">
-          </figure>
-          <div class="passo-texto">
-            <p class="passo-num">07</p>
+          </li>
+          <li class="passo" data-passo="7">
+            <p class="passo-num">08</p>
             <h3>O terraço coberto</h3>
             <p>Do outro lado da casa, o terraço de teto de madeira olha para a piscina, para o gramado e para a mata do fundo.</p>
-          </div>
-        </li>
-
-        <li class="passo">
-          <figure class="passo-foto">
-            <img src="assets/img/full/30-piscina.webp" srcset="assets/img/full/30-piscina-800.webp 600w, assets/img/full/30-piscina.webp 750w" sizes="(max-width: 760px) 92vw, 42vw" width="750" height="1000" alt="A piscina de fundo azul cercada de helicônias e grama" loading="lazy">
-          </figure>
-          <div class="passo-texto">
-            <p class="passo-num">08</p>
+          </li>
+          <li class="passo" data-passo="8">
+            <p class="passo-num">09</p>
             <h3>A piscina</h3>
             <p>Fundo azul, escada de acesso, helicônias em volta e o deck de tijolinho para o sol da manhã. É particular e é sua durante toda a estadia.</p>
-          </div>
-        </li>
-      </ol>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section class="secao sabia" id="sabia" aria-labelledby="titulo-sabia">
@@ -735,7 +702,7 @@
     <button class="lb-proximo" type="button" aria-label="Próxima foto">›</button>
   </div>
 
-  <script src="assets/js/main.js?v=13" defer></script>
+  <script src="assets/js/main.js?v=14" defer></script>
   <script src="assets/js/agenda.js" defer></script>
 </body>
 </html>

@@ -102,7 +102,7 @@ if (galeria && lightbox) {
 
 // Revelação suave das seções
 const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const alvos = document.querySelectorAll(".secao-cabecalho, .casa-fotos img, .galeria li, .lista-comodidades li, .grade-quartos article, .cartao-preco, .regras-colunas > div, .arredores-item, .contato-inner, .foto-grande, .galeria-casa-cabecalho, .passo");
+const alvos = document.querySelectorAll(".secao-cabecalho, .casa-fotos img, .galeria li, .lista-comodidades li, .grade-quartos article, .cartao-preco, .regras-colunas > div, .arredores-item, .contato-inner, .foto-grande, .galeria-casa-cabecalho");
 
 if ("IntersectionObserver" in window && !reduzirMovimento) {
   const observador = new IntersectionObserver((entradas) => {
@@ -267,38 +267,93 @@ if (reserva && botoesReserva.length) {
   });
 }
 
-// Vídeo curto da chegada: toca quando entra na tela, para quando sai
-const videoChegada = document.querySelector("#video-chegada");
-if (videoChegada) {
-  const botaoVideo = document.querySelector("[data-video-toggle]");
-  const podeMexer = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const alternar = () => {
-    if (videoChegada.paused) {
-      videoChegada.play();
-    } else {
-      videoChegada.pause();
+// Tour: um palco fixo onde o vídeo e as fotos trocam conforme a rolagem
+const quadrosTour = Array.from(document.querySelectorAll(".tour-quadro"));
+const passosTour = Array.from(document.querySelectorAll(".passo"));
+const contadorTour = document.querySelector("[data-contador]");
+const videoTour = document.querySelector(".tour-quadro video");
+const botaoVideoTour = document.querySelector("[data-video-toggle]");
+const seccaoTour = document.querySelector(".tour");
+const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let quadroAtual = -1;
+
+function mostrarQuadro(indice) {
+  quadroAtual = indice;
+  quadrosTour.forEach((quadro) => {
+    const ativo = Number(quadro.dataset.passo) === indice;
+    quadro.classList.toggle("ativo", ativo);
+    if (ativo && indice === 0 && videoTour && !semMovimento) {
+      videoTour.play().catch(() => {});
+    }
+  });
+  passosTour.forEach((passo) => {
+    passo.classList.toggle("ativo", Number(passo.dataset.passo) === indice);
+  });
+  if (contadorTour) {
+    contadorTour.textContent = String(indice + 1).padStart(2, "0");
+  }
+  if (botaoVideoTour) {
+    botaoVideoTour.classList.toggle("visivel", indice === 0);
+  }
+  if (videoTour && indice !== 0) {
+    videoTour.pause();
+  }
+}
+
+if (quadrosTour.length && passosTour.length) {
+  mostrarQuadro(0);
+
+  let pedido = false;
+  const calcularTour = () => {
+    pedido = false;
+    const meio = window.innerHeight * 0.5;
+    let melhor = 0;
+    let menor = Infinity;
+    passosTour.forEach((passo) => {
+      const caixa = passo.getBoundingClientRect();
+      const centro = caixa.top + caixa.height / 2;
+      const distancia = Math.abs(centro - meio);
+      if (distancia < menor) {
+        menor = distancia;
+        melhor = Number(passo.dataset.passo);
+      }
+    });
+    if (melhor !== quadroAtual) {
+      mostrarQuadro(melhor);
+    }
+    if (videoTour && seccaoTour) {
+      const caixaSecao = seccaoTour.getBoundingClientRect();
+      const fora = caixaSecao.bottom < 80 || caixaSecao.top > window.innerHeight - 80;
+      if (fora && !videoTour.paused) {
+        videoTour.pause();
+      }
     }
   };
-  if (podeMexer) {
-    const observadorVideo = new IntersectionObserver((entradas) => {
-      entradas.forEach((entrada) => {
-        if (entrada.isIntersecting) {
-          videoChegada.play().catch(() => {});
-        } else {
-          videoChegada.pause();
-        }
-      });
-    }, { threshold: 0.35 });
-    observadorVideo.observe(videoChegada);
-    videoChegada.addEventListener("click", alternar);
-    if (botaoVideo) {
-      botaoVideo.hidden = false;
-      botaoVideo.addEventListener("click", (evento) => {
-        evento.stopPropagation();
-        alternar();
-      });
-      videoChegada.addEventListener("play", () => botaoVideo.setAttribute("aria-label", "Pausar o vídeo da chegada"));
-      videoChegada.addEventListener("pause", () => botaoVideo.setAttribute("aria-label", "Reproduzir o vídeo da chegada"));
+
+  window.addEventListener("scroll", () => {
+    if (!pedido) {
+      pedido = true;
+      requestAnimationFrame(calcularTour);
     }
+  }, { passive: true });
+  window.addEventListener("resize", calcularTour);
+  calcularTour();
+
+  if (videoTour && botaoVideoTour && !semMovimento) {
+    botaoVideoTour.classList.add("visivel");
+    const alternarVideo = (evento) => {
+      evento.stopPropagation();
+      if (videoTour.paused) {
+        videoTour.play().catch(() => {});
+      } else {
+        videoTour.pause();
+      }
+    };
+    botaoVideoTour.addEventListener("click", alternarVideo);
+    videoTour.addEventListener("click", () => {
+      if (quadroAtual === 0) alternarVideo({ stopPropagation() {} });
+    });
+    videoTour.addEventListener("play", () => botaoVideoTour.setAttribute("aria-label", "Pausar o vídeo da chegada"));
+    videoTour.addEventListener("pause", () => botaoVideoTour.setAttribute("aria-label", "Reproduzir o vídeo da chegada"));
   }
 }
