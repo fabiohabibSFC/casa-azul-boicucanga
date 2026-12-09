@@ -22,7 +22,17 @@ const fotos = [
   { arquivo: "19-casa-noite", legenda: "A casa à noite" },
   { arquivo: "20-boiçucanga-aerea", legenda: "Boiçucanga vista de cima, com a enseada em ferradura" },
   { arquivo: "21-enseada", legenda: "A enseada de Boiçucanga e o litoral norte ao fundo" },
-  { arquivo: "22-por-do-sol", legenda: "O pôr do sol na praia de Boiçucanga" }
+  { arquivo: "22-por-do-sol", legenda: "O pôr do sol na praia de Boiçucanga" },
+  { arquivo: "31-sala-panorama", legenda: "Sala de estar e de jantar, vista do corredor" },
+  { arquivo: "32-sala-sofa", legenda: "Sala com o sofá em L e a mesa grande" },
+  { arquivo: "33-sala-janela", legenda: "Sala com a janela em arco e o sofá" },
+  { arquivo: "34-cozinha-ampla", legenda: "Cozinha ampla, com geladeira, fogão e armários" },
+  { arquivo: "35-hall-espelho", legenda: "Hall de entrada com a cômoda vermelha e o espelho" },
+  { arquivo: "36-quarto-azul", legenda: "Quarto com cama de casal e janela de madeira" },
+  { arquivo: "37-quarto-duas-camas", legenda: "Quarto com duas camas de solteiro" },
+  { arquivo: "38-banheiro-box-vidro", legenda: "Banheiro com box de vidro e vaso" },
+  { arquivo: "39-banheiro-maior", legenda: "O banheiro maior, no fim do corredor" },
+  { arquivo: "40-banheiro-pia", legenda: "Banheiro com pia e vaso" }
 ];
 
 const menuBotao = document.querySelector(".menu-botao");
