@@ -102,7 +102,7 @@ if (galeria && lightbox) {
 
 // Revelação suave das seções
 const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const alvos = document.querySelectorAll(".secao-cabecalho, .casa-fotos img, .galeria li, .lista-comodidades li, .grade-quartos article, .cartao-preco, .regras-colunas > div, .arredores-item, .contato-inner, .foto-grande, .galeria-casa-cabecalho");
+const alvos = document.querySelectorAll(".secao-cabecalho, .casa-fotos img, .galeria li, .lista-comodidades li, .grade-quartos article, .cartao-preco, .regras-colunas > div, .arredores-item, .contato-inner, .foto-grande, .galeria-casa-cabecalho, .passo");
 
 if ("IntersectionObserver" in window && !reduzirMovimento) {
   const observador = new IntersectionObserver((entradas) => {
