@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Casa Azul · 16 fotos novas para o Airbnb</title>
 <meta name="theme-color" content="#08131d">
-<link rel="icon" type="image/svg+xml" href="../assets/img/favicon-casa-azul.svg?v=2">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon-casa-azul.svg?v=2">
 <style>
   :root{
     --fundo:#08131d; --fundo2:#0a1a26; --papel:#fbf8f1; --sol:#e3a03b;
@@ -96,7 +96,7 @@
     <li>Escolha as 16 (a <strong>01 é a fachada</strong>, que deve ficar como capa) e confirme o envio.</li>
   </ol>
 
-  <a class="baixar" href="casa-azul-airbnb-16-fotos.zip" download>
+  <a class="baixar" href="/assets/airbnb/casa-azul-airbnb-16-fotos.zip" download>
     Baixar as 16 fotos (zip, 5 MB)
   </a>
   <p class="nota">Dá para salvar também uma por uma: toque na foto para abrir em tamanho real e segure para “Salvar imagem”.</p>
@@ -107,7 +107,7 @@
 
 <footer>
   Página de apoio ao anúncio. O site público da casa está em
-  <a href="../">casaazul.manus.space</a>.
+  <a href="/">casaazul.manus.space</a>.
 </footer>
 
 <script>
@@ -135,11 +135,11 @@
     const f = document.createElement("figure");
     if (i === 0) f.className = "capa";
     f.innerHTML =
-      '<a href="fotos/' + arquivo + '" target="_blank" rel="noopener">' +
-        '<img src="fotos/' + arquivo + '" alt="' + legenda + '" loading="' + (i < 2 ? "eager" : "lazy") + '" width="' + w + '" height="' + h + '">' +
+      '<a href="/assets/airbnb/fotos/' + arquivo + '" target="_blank" rel="noopener">' +
+        '<img src="/assets/airbnb/fotos/' + arquivo + '" alt="' + legenda + '" loading="' + (i < 2 ? "eager" : "lazy") + '" width="' + w + '" height="' + h + '">' +
       '</a>' +
       '<figcaption><span class="num">' + n + '</span><span>' + legenda + '</span>' +
-      '<a href="fotos/' + arquivo + '" download>Abrir</a></figcaption>';
+      '<a href="/assets/airbnb/fotos/' + arquivo + '" download>Abrir</a></figcaption>';
     grade.appendChild(f);
   });
 </script>
