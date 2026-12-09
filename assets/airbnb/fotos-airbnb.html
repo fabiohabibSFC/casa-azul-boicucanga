@@ -70,13 +70,12 @@
     content:"capa"; font-size:.7rem; text-transform:uppercase; letter-spacing:.1em;
     color:#1a1206; background:var(--sol); border-radius:4px; padding:2px 6px;
   }
-  .capa figcaption a{order:-1; margin-left:auto}
   footer{max-width:var(--largura); margin:0 auto; padding:0 20px 50px; font-size:.82rem; color:rgba(251,248,241,.55)}
   footer a{color:rgba(251,248,241,.75)}
   @media(min-width:640px){
     .grade{grid-template-columns:1fr 1fr}
     .capa{grid-column:1 / -1}
-    .grade figure img{max-height:72vh; width:auto; max-width:100%; margin:0 auto}
+    figure.em-pe{max-width:430px; margin:0 auto; width:100%}
   }
 </style>
 </head>
@@ -134,6 +133,7 @@
     const n = String(i + 1).padStart(2, "0");
     const f = document.createElement("figure");
     if (i === 0) f.className = "capa";
+    if (h > w) f.classList.add("em-pe");
     f.innerHTML =
       '<a href="/assets/airbnb/fotos/' + arquivo + '" target="_blank" rel="noopener">' +
         '<img src="/assets/airbnb/fotos/' + arquivo + '" alt="' + legenda + '" loading="' + (i < 2 ? "eager" : "lazy") + '" width="' + w + '" height="' + h + '">' +
