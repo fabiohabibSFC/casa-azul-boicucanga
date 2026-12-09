@@ -58,7 +58,7 @@ if (menuBotao && menuMobile) {
 }
 
 // Galeria ampliada
-const galeria = document.getElementById("galeria");
+const galerias = document.querySelectorAll(".galeria");
 const lightbox = document.getElementById("lightbox");
 const lbImagem = document.getElementById("lb-imagem");
 const lbLegenda = document.getElementById("lb-legenda");
@@ -88,10 +88,12 @@ function fecharFoto() {
   if (ultimoFoco) ultimoFoco.focus();
 }
 
-if (galeria && lightbox) {
-  galeria.addEventListener("click", (evento) => {
-    const botao = evento.target.closest("button[data-indice]");
-    if (botao) abrirFoto(Number(botao.dataset.indice));
+if (galerias.length && lightbox) {
+  galerias.forEach((lista) => {
+    lista.addEventListener("click", (evento) => {
+      const botao = evento.target.closest("button[data-indice]");
+      if (botao) abrirFoto(Number(botao.dataset.indice));
+    });
   });
 
   lbFechar.addEventListener("click", fecharFoto);
