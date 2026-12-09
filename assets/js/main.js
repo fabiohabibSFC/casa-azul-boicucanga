@@ -266,3 +266,39 @@ if (reserva && botoesReserva.length) {
     document.body.style.overflow = "";
   });
 }
+
+// Vídeo curto da chegada: toca quando entra na tela, para quando sai
+const videoChegada = document.querySelector("#video-chegada");
+if (videoChegada) {
+  const botaoVideo = document.querySelector("[data-video-toggle]");
+  const podeMexer = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const alternar = () => {
+    if (videoChegada.paused) {
+      videoChegada.play();
+    } else {
+      videoChegada.pause();
+    }
+  };
+  if (podeMexer) {
+    const observadorVideo = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          videoChegada.play().catch(() => {});
+        } else {
+          videoChegada.pause();
+        }
+      });
+    }, { threshold: 0.35 });
+    observadorVideo.observe(videoChegada);
+    videoChegada.addEventListener("click", alternar);
+    if (botaoVideo) {
+      botaoVideo.hidden = false;
+      botaoVideo.addEventListener("click", (evento) => {
+        evento.stopPropagation();
+        alternar();
+      });
+      videoChegada.addEventListener("play", () => botaoVideo.setAttribute("aria-label", "Pausar o vídeo da chegada"));
+      videoChegada.addEventListener("pause", () => botaoVideo.setAttribute("aria-label", "Reproduzir o vídeo da chegada"));
+    }
+  }
+}

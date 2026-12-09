@@ -3005,3 +3005,89 @@ html {
     transform: none;
   }
 }
+
+/* Vídeo curto da chegada, no topo do tour */
+
+.tour-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+
+.tour-video {
+  position: relative;
+  margin: 0;
+}
+
+.tour-video video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--raio);
+  background: #0b1a26;
+  box-shadow: 0 18px 44px rgba(2, 8, 14, 0.5);
+  cursor: pointer;
+}
+
+.tour-video figcaption {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: rgba(251, 248, 241, 0.66);
+}
+
+.tour-video-botao {
+  position: absolute;
+  right: 10px;
+  bottom: 58px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(8, 19, 29, 0.72);
+  color: var(--papel);
+  cursor: pointer;
+}
+
+.tour-video-botao svg {
+  fill: currentColor;
+}
+
+.tour-video-botao:hover,
+.tour-video-botao:focus-visible {
+  background: rgba(227, 160, 59, 0.9);
+  color: #0a1621;
+}
+
+@media (max-width: 760px) {
+  .tour-topo {
+    grid-template-columns: 1fr;
+  }
+
+  .tour-video {
+    max-width: 250px;
+    margin: 6px auto 0;
+  }
+
+  .tour-video-botao {
+    bottom: 66px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-video video {
+    display: none;
+  }
+
+  .tour-video {
+    background: url("../img/full/24-fachada-jardim-800.webp") center / cover no-repeat;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--raio);
+  }
+}
