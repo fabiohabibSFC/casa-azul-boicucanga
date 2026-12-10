@@ -34,7 +34,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/full/22-por-do-sol.webp">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=17">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20">
 
   <script type="application/ld+json">
   {
@@ -125,7 +125,7 @@
         </span>
       </a>
       <nav class="menu" aria-label="Seções do site">
-        <a href="#tour">Tour pela casa</a>
+        <a href="#por-dentro">Por dentro</a>
         <a href="#sabia">Você sabia?</a>
         <a href="#boicucanga">Boiçucanga</a>
         <a href="#fotos">Fotos</a>
@@ -140,7 +140,7 @@
       </button>
     </div>
     <nav class="menu-mobile" id="menu-mobile" aria-label="Menu no celular" hidden>
-      <a href="#tour">Tour pela casa</a>
+      <a href="#por-dentro">Por dentro</a>
       <a href="#sabia">Você sabia?</a>
       <a href="#boicucanga">Boiçucanga</a>
       <a href="#a-casa">A casa</a>
@@ -222,81 +222,62 @@
       <div class="galeria-casa-cabecalho">
         <p class="olho">A casa por dentro e por fora</p>
         <h2 id="titulo-galeria-casa">Seis lugares que já são seus</h2>
-        <a class="tour-atalho" href="#tour">Entrar no tour da casa →</a>
+        <a class="tour-atalho" href="#por-dentro">Ver o vídeo da chegada →</a>
       </div>
 
       <div class="casa-parede">
       <figure class="foto-grande">
-        <img src="assets/img/full/casa-fachada.webp" srcset="assets/img/full/casa-fachada-800.webp 800w, assets/img/full/casa-fachada.webp 1280w" sizes="(max-width: 860px) 393px, 692px" width="1280" height="960" alt="A casa azul inteira, vista do jardim, com o telhado de barro e o carro na cobertura" loading="lazy" style="object-position:50% 52%">
-        <figcaption><span>01</span> A casa inteira, vista do jardim</figcaption>
+        <img src="assets/img/full/casa-fachada.webp" srcset="assets/img/full/casa-fachada-800.webp 600w, assets/img/full/casa-fachada.webp 1050w" sizes="(max-width: 760px) 92vw, 30vw" width="1050" height="1400" alt="A casa azul vista do gramado, com a varanda de madeira, a rede e a porta de entrada" loading="lazy">
+        <figcaption><span>01</span> A casa inteira, com o gramado na frente</figcaption>
       </figure>
 
       <figure class="foto-grande">
-        <img src="assets/img/full/casa-piscina.webp" srcset="assets/img/full/casa-piscina-800.webp 800w, assets/img/full/casa-piscina.webp 1400w" sizes="(max-width: 860px) 393px, 692px" width="1400" height="1050" alt="A piscina da casa, cercada de jardim, vista em diagonal" loading="lazy" style="object-position:50% 52%">
+        <img src="assets/img/full/casa-piscina.webp" srcset="assets/img/full/casa-piscina-800.webp 600w, assets/img/full/casa-piscina.webp 1050w" sizes="(max-width: 760px) 92vw, 30vw" width="1050" height="1400" alt="A piscina da casa vista entre as flores do jardim, com a palmeira ao fundo" loading="lazy">
         <figcaption><span>02</span> A piscina é só de vocês</figcaption>
       </figure>
 
       <figure class="foto-grande">
-        <img src="assets/img/full/casa-varanda.webp" srcset="assets/img/full/casa-varanda-800.webp 800w, assets/img/full/casa-varanda.webp 1280w" sizes="(max-width: 860px) 393px, 692px" width="1280" height="960" alt="A varanda da casa com a rede armada, o teto de madeira e a parede azul" loading="lazy" style="object-position:50% 52%">
+        <img src="assets/img/full/casa-varanda.webp" srcset="assets/img/full/casa-varanda-800.webp 600w, assets/img/full/casa-varanda.webp 1050w" sizes="(max-width: 760px) 92vw, 30vw" width="1050" height="1400" alt="A varanda coberta da casa, com a piscina e o gramado aparecendo ao fundo" loading="lazy">
         <figcaption><span>03</span> Varanda, gramado e estacionamento</figcaption>
       </figure>
 
       <figure class="foto-grande">
-        <img src="assets/img/full/casa-sala.webp" srcset="assets/img/full/casa-sala-800.webp 800w, assets/img/full/casa-sala.webp 1050w" sizes="(max-width: 860px) 393px, 692px" width="1050" height="1400" alt="A sala com a mesa de jantar comprida, o sofá e a televisão" loading="lazy" style="object-position:50% 52%">
+        <img src="assets/img/full/casa-sala.webp" srcset="assets/img/full/casa-sala-800.webp 600w, assets/img/full/casa-sala.webp 1050w" sizes="(max-width: 760px) 92vw, 30vw" width="1050" height="1400" alt="A sala ampla, com o sofá de canto, a televisão e a janela em arco" loading="lazy">
         <figcaption><span>04</span> Sala e mesa de jantar</figcaption>
       </figure>
 
       <figure class="foto-grande">
-        <img src="assets/img/full/casa-cozinha.webp" srcset="assets/img/full/casa-cozinha-800.webp 800w, assets/img/full/casa-cozinha.webp 1280w" sizes="(max-width: 860px) 393px, 692px" width="1280" height="960" alt="A cozinha com geladeira, fogão, micro-ondas e a bancada de mármore" loading="lazy" style="object-position:50% 52%">
+        <img src="assets/img/full/casa-cozinha.webp" srcset="assets/img/full/casa-cozinha-800.webp 600w, assets/img/full/casa-cozinha.webp 1050w" sizes="(max-width: 760px) 92vw, 30vw" width="1050" height="1400" alt="A cozinha ampla, com a geladeira, o fogão, os armários e a janela de vidro colorido" loading="lazy">
         <figcaption><span>05</span> A cozinha, aberta para a sala</figcaption>
       </figure>
 
       <figure class="foto-grande">
-        <img src="assets/img/full/casa-quintal.webp" srcset="assets/img/full/casa-quintal-800.webp 800w, assets/img/full/casa-quintal.webp 1280w" sizes="(max-width: 860px) 393px, 692px" width="1280" height="960" alt="O fundo do quintal, com a cerca de madeira e a mata fechada ao redor" loading="lazy" style="object-position:50% 52%">
-        <figcaption><span>06</span> O fundo do quintal, com a mata</figcaption>
+        <img src="assets/img/full/casa-quintal.webp" srcset="assets/img/full/casa-quintal-800.webp 600w, assets/img/full/casa-quintal.webp 1050w" sizes="(max-width: 760px) 92vw, 30vw" width="1050" height="1400" alt="O deck de pedra ao lado da casa, com a piscina e a mata ao fundo" loading="lazy">
+        <figcaption><span>06</span> O deck, a piscina e a mata</figcaption>
       </figure>
       </div>
     </section>
 
-    <section class="secao tour-vivo" id="tour" aria-labelledby="titulo-tour">
+    <section class="secao video-chegada" id="por-dentro" aria-labelledby="titulo-video">
       <div class="secao-cabecalho">
-        <p class="olho">Tour pela casa</p>
-        <h2 id="titulo-tour">Ande pela casa, ambiente por ambiente</h2>
-        <p class="secao-sub">Sem vídeo e sem corte escondido: escolha um ambiente, veja as fotos e siga para o próximo. 15 fotos, cada cômodo como ele é.</p>
+        <p class="olho">Por dentro</p>
+        <h2 id="titulo-video">Chegando na casa, em vídeo</h2>
+        <p class="secao-sub">Do portão ao quintal, sem corte: dá para ver o tamanho da casa, a varanda, os cômodos e a piscina.</p>
       </div>
 
-      <div class="tv-grade">
-        <div class="tv-palco" data-tour tabindex="0" role="group" aria-label="Fotos do ambiente">
-          <div class="tv-midia">
-            <div class="tv-fundo" aria-hidden="true"></div>
-            <img class="tv-foto" src="assets/img/full/v-chegada-caminho.webp" alt="O caminho de pedra que corta o gramado e leva até a varanda da casa" width="1050" height="1400">
-            <button class="tv-seta tv-antes" type="button" aria-label="Foto anterior">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <button class="tv-seta tv-depois" type="button" aria-label="Próxima foto">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="tv-info">
-            <p class="tv-nome"><span data-tv-nome>A chegada</span> <span class="tv-conta"><span data-tv-conta>1</span> de <span data-tv-total>2</span></span></p>
-            <p class="tv-legenda" data-tv-legenda>—</p>
-            <div class="tv-barra" aria-hidden="true"><i data-tv-barra></i></div>
-            <p class="tv-dica">Use as setas, o teclado ou arraste a foto para o lado.</p>
-          </div>
+      <div class="video-palco">
+        <div class="video-moldura">
+        <video id="video-chegada" poster="assets/img/full/casa-fachada-800.webp" muted loop playsinline preload="metadata" width="640" height="1148">
+          <source src="assets/video/chegada.mp4" type="video/mp4">
+          Seu navegador não toca vídeo. <a href="assets/video/chegada.mp4">Baixe o vídeo da chegada</a>.
+        </video>
+        <button class="video-botao" type="button" data-video-toggle aria-label="Tocar o vídeo">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+        </button>
         </div>
-
-        <nav class="tv-ambientes" aria-label="Ambientes da casa">
-        <button type="button" class="tv-ambiente-botao ativo" data-ambiente="0"><img src="assets/img/thumb/v-chegada-caminho.webp" alt="" loading="lazy" width="160" height="120"><span><strong>A chegada</strong><em>2 fotos</em></span></button>
-        <button type="button" class="tv-ambiente-botao" data-ambiente="1"><img src="assets/img/thumb/v-varanda-lateral.webp" alt="" loading="lazy" width="160" height="120"><span><strong>A varanda</strong><em>2 fotos</em></span></button>
-        <button type="button" class="tv-ambiente-botao" data-ambiente="2"><img src="assets/img/thumb/v-sala-panorama.webp" alt="" loading="lazy" width="160" height="120"><span><strong>A sala</strong><em>2 fotos</em></span></button>
-        <button type="button" class="tv-ambiente-botao" data-ambiente="3"><img src="assets/img/thumb/v-cozinha.webp" alt="" loading="lazy" width="160" height="120"><span><strong>A cozinha</strong><em>2 fotos</em></span></button>
-        <button type="button" class="tv-ambiente-botao" data-ambiente="4"><img src="assets/img/thumb/v-banheiro-maior.webp" alt="" loading="lazy" width="160" height="120"><span><strong>Os banheiros</strong><em>4 fotos</em></span></button>
-        <button type="button" class="tv-ambiente-botao" data-ambiente="5"><img src="assets/img/thumb/v-quintal-piscina.webp" alt="" loading="lazy" width="160" height="120"><span><strong>O quintal</strong><em>3 fotos</em></span></button>
-        </nav>
       </div>
-
-      <script type="application/json" id="tv-dados">[{"nome": "A chegada", "texto": "O portão, o caminho de pedra e a porta que fica sempre aberta.", "fotos": [{"slug": "v-chegada-caminho", "legenda": "O caminho de pedra até a porta", "alt": "O caminho de pedra que corta o gramado e leva até a varanda da casa"}, {"slug": "v-chegada-porta", "legenda": "A porta de entrada, aberta para a varanda", "alt": "A porta de entrada de madeira aberta, vista da varanda, com a sala ao fundo"}]}, {"nome": "A varanda", "texto": "Onde a casa vira sala ao ar livre, com rede e vento de mar.", "fotos": [{"slug": "v-varanda-rede", "legenda": "A rede armada na varanda", "alt": "A rede armada entre os pilares da varanda, com a parede azul e o gramado ao fundo"}, {"slug": "v-varanda-lateral", "legenda": "A varanda lateral, coberta e fresca", "alt": "A varanda lateral da casa, com as cadeiras e a janela de madeira na parede azul"}]}, {"nome": "A sala", "texto": "Mesa comprida, sofá em L, televisão e a janela em arco.", "fotos": [{"slug": "v-sala-panorama", "legenda": "A sala, da mesa ao sofá", "alt": "A sala vista do corredor, com a mesa de jantar, a televisão e o sofá em L"}, {"slug": "v-sala-sofa", "legenda": "O sofá em L", "alt": "A sala com o sofá em L, a mesa de jantar e a janela em arco"}]}, {"nome": "A cozinha", "texto": "Geladeira, fogão, micro-ondas e a janela de vidro colorido.", "fotos": [{"slug": "v-cozinha", "legenda": "A cozinha", "alt": "A cozinha vista da porta, com a geladeira branca, a pia e os armários de madeira"}, {"slug": "v-cozinha-janela", "legenda": "A cozinha e a janela colorida", "alt": "A cozinha com a janela de vidro colorido, a geladeira e os armários"}]}, {"nome": "Os banheiros", "texto": "Quatro banheiros, inclusive o maior, no fim do corredor.", "fotos": [{"slug": "v-banheiro-maior", "legenda": "O banheiro maior", "alt": "O banheiro maior da casa, no fim do corredor, com o box e a janela alta"}, {"slug": "v-banheiro-box", "legenda": "O banheiro com box de vidro", "alt": "O banheiro com o box de vidro, o vaso e o chuveiro"}, {"slug": "v-banheiro-janela", "legenda": "O banheiro com janela alta", "alt": "O banheiro com a janela alta de vidro colorido e o box ao fundo"}, {"slug": "v-banheiro-pia", "legenda": "O banheiro com pia", "alt": "O banheiro com a pia, o espelho e o vaso, com o azulejo branco"}]}, {"nome": "O quintal", "texto": "Piscina particular, churrasqueira coberta e o gramado até a mata.", "fotos": [{"slug": "v-quintal-piscina", "legenda": "A piscina, com o coqueiro ao fundo", "alt": "A piscina da casa vista de cima, com o coqueiro e o céu azul ao fundo"}, {"slug": "v-quintal-churrasqueira", "legenda": "A churrasqueira coberta", "alt": "A churrasqueira coberta de tijolo, no fundo do quintal, com banco de madeira e pia"}, {"slug": "v-quintal-varanda", "legenda": "O quintal visto da varanda", "alt": "A varanda lateral vista do gramado, com as cadeiras e a parede azul da casa"}]}]</script>
     </section>
+
 
     <section class="secao sabia" id="sabia" aria-labelledby="titulo-sabia">
       <div class="secao-cabecalho">
@@ -433,14 +414,17 @@
         <li><button type="button" data-indice="0"><img src="assets/img/thumb/gal-deck.webp" width="1050" height="1400" alt="O deck de pedra ao lado da casa, com a escada para o gramado e a mata ao fundo" loading="lazy"><span>O deck lateral</span></button></li>
         <li><button type="button" data-indice="1"><img src="assets/img/thumb/gal-casa-piscina.webp" width="960" height="1280" alt="A casa azul vista de lado, com a piscina, a cerca de madeira e o telhado de barro" loading="lazy"><span>Casa e piscina, de lado</span></button></li>
         <li><button type="button" data-indice="2"><img src="assets/img/thumb/gal-piscina-2.webp" width="1050" height="1400" alt="A piscina vista do deck de tijolinho, com as cadeiras de plástico na beira" loading="lazy"><span>A piscina, do deck</span></button></li>
-        <li><button type="button" data-indice="3"><img src="assets/img/thumb/gal-janela-lateral.webp" width="1050" height="1400" alt="A janela grande de madeira na parede azul da casa, vista de fora" loading="lazy"><span>A janela da parede lateral</span></button></li>
-        <li><button type="button" data-indice="4"><img src="assets/img/thumb/gal-cachoeira-banho.webp" width="1050" height="1400" alt="A cachoeira com a piscina natural de água escura e o banho ao pé da queda" loading="lazy"><span>A piscina natural, ao pé da queda</span></button></li>
-        <li><button type="button" data-indice="5"><img src="assets/img/thumb/gal-cachoeira-trilha.webp" width="1050" height="1400" alt="A placa verde da trilha das Cachoeiras da Hidromassagem, Pedra Lisa e Samambaiaçu" loading="lazy"><span>A placa da trilha das cachoeiras</span></button></li>
-        <li><button type="button" data-indice="6"><img src="assets/img/thumb/gal-praia-canoa.webp" width="500" height="333" alt="A praia de Boiçucanga com a canoa na água e a serra coberta de mata ao fundo" loading="lazy"><span>A praia, com a serra ao fundo</span></button></li>
-        <li><button type="button" data-indice="7"><img src="assets/img/thumb/gal-praia-serra.webp" width="500" height="333" alt="A enseada de Boiçucanga com a serra da Mantiqueira ao fundo e o coqueiro na areia" loading="lazy"><span>A enseada e a serra</span></button></li>
-        <li><button type="button" data-indice="8"><img src="assets/img/thumb/gal-por-do-sol-pedras.webp" width="500" height="333" alt="O sol se pondo no mar atrás das pedras da praia de Boiçucanga" loading="lazy"><span>O sol caindo atrás das pedras</span></button></li>
-        <li><button type="button" data-indice="9"><img src="assets/img/thumb/19-casa-noite.webp" width="292" height="560" alt="A casa azul iluminada no fim da tarde, com a varanda acesa e o gramado na frente" loading="lazy"><span>A casa no fim da tarde</span></button></li>
-        <li><button type="button" data-indice="10"><img src="assets/img/thumb/21-enseada.webp" width="1000" height="562" alt="A enseada de Boiçucanga com o mar azul e a mata ao fundo" loading="lazy"><span>A enseada, vista do alto</span></button></li>
+        <li><button type="button" data-indice="3"><img src="assets/img/thumb/gal-piscina-flores.webp" width="1050" height="1400" alt="A piscina da casa vista entre as flores vermelhas do jardim, com a palmeira ao fundo" loading="lazy"><span>A piscina entre as flores</span></button></li>
+        <li><button type="button" data-indice="4"><img src="assets/img/thumb/gal-janela-lateral.webp" width="1050" height="1400" alt="A janela grande de madeira na parede azul da casa, vista de fora" loading="lazy"><span>A janela da parede lateral</span></button></li>
+        <li><button type="button" data-indice="5"><img src="assets/img/thumb/gal-entrada.webp" width="1050" height="1400" alt="A porta de entrada de madeira aberta, com o corredor e a sala ao fundo" loading="lazy"><span>A porta de entrada</span></button></li>
+        <li><button type="button" data-indice="6"><img src="assets/img/thumb/gal-gramado-cerca.webp" width="1280" height="960" alt="O gramado grande da casa visto de cima, com a cerca de madeira e a mata fechada ao redor" loading="lazy"><span>O gramado visto da cerca</span></button></li>
+        <li><button type="button" data-indice="7"><img src="assets/img/thumb/gal-cachoeira-banho.webp" width="1050" height="1400" alt="A cachoeira com a piscina natural de água escura e o banho ao pé da queda" loading="lazy"><span>A piscina natural, ao pé da queda</span></button></li>
+        <li><button type="button" data-indice="8"><img src="assets/img/thumb/gal-cachoeira-trilha.webp" width="1050" height="1400" alt="A placa verde da trilha das Cachoeiras da Hidromassagem, Pedra Lisa e Samambaiaçu" loading="lazy"><span>A placa da trilha das cachoeiras</span></button></li>
+        <li><button type="button" data-indice="9"><img src="assets/img/thumb/gal-praia-canoa.webp" width="500" height="333" alt="A praia de Boiçucanga com a canoa na água e a serra coberta de mata ao fundo" loading="lazy"><span>A praia, com a serra ao fundo</span></button></li>
+        <li><button type="button" data-indice="10"><img src="assets/img/thumb/gal-praia-serra.webp" width="500" height="333" alt="A enseada de Boiçucanga com a serra da Mantiqueira ao fundo e o coqueiro na areia" loading="lazy"><span>A enseada e a serra</span></button></li>
+        <li><button type="button" data-indice="11"><img src="assets/img/thumb/gal-por-do-sol-pedras.webp" width="500" height="333" alt="O sol se pondo no mar atrás das pedras da praia de Boiçucanga" loading="lazy"><span>O sol caindo atrás das pedras</span></button></li>
+        <li><button type="button" data-indice="12"><img src="assets/img/thumb/19-casa-noite.webp" width="292" height="560" alt="A casa azul iluminada no fim da tarde, com a varanda acesa e o gramado na frente" loading="lazy"><span>A casa no fim da tarde</span></button></li>
+        <li><button type="button" data-indice="13"><img src="assets/img/thumb/21-enseada.webp" width="1000" height="562" alt="A enseada de Boiçucanga com o mar azul e a mata ao fundo" loading="lazy"><span>A enseada, vista do alto</span></button></li>
       </ul>
       <p class="galeria-credito">Foto aérea da enseada: <a href="https://commons.wikimedia.org/wiki/File:Boi%C3%A7ucanga,_SP_(53205717200).jpg" target="_blank" rel="noopener">Mark Hillary</a> (CC BY 2.0), via Wikimedia Commons.</p>
     </section>
@@ -657,7 +641,7 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-  <script src="assets/js/main.js?v=17" defer></script>
+  <script src="assets/js/main.js?v=20" defer></script>
   <script src="assets/js/agenda.js" defer></script>
 </body>
 </html>

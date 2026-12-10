@@ -4,7 +4,10 @@ const fotos = [
   { arquivo: "gal-deck", legenda: "O deck lateral" },
   { arquivo: "gal-casa-piscina", legenda: "Casa e piscina, de lado" },
   { arquivo: "gal-piscina-2", legenda: "A piscina, do deck" },
+  { arquivo: "gal-piscina-flores", legenda: "A piscina entre as flores" },
   { arquivo: "gal-janela-lateral", legenda: "A janela da parede lateral" },
+  { arquivo: "gal-entrada", legenda: "A porta de entrada" },
+  { arquivo: "gal-gramado-cerca", legenda: "O gramado visto da cerca" },
   { arquivo: "gal-cachoeira-banho", legenda: "A piscina natural, ao pé da queda" },
   { arquivo: "gal-cachoeira-trilha", legenda: "A placa da trilha das cachoeiras" },
   { arquivo: "gal-praia-canoa", legenda: "A praia, com a serra ao fundo" },
@@ -416,102 +419,33 @@ if (areaMapa && window.L) {
   }
 }
 
-// Tour por ambientes: cada cômodo com suas fotos, sem vídeo
-const dadosTour = document.getElementById("tv-dados");
-const palcoTour = document.querySelector("[data-tour]");
+// Vídeo da chegada: toca sozinho quando aparece na tela e tem botão
+const video = document.getElementById("video-chegada");
+const botaoVideo = document.querySelector("[data-video-toggle]");
 
-if (dadosTour && palcoTour) {
-  const ambientes = JSON.parse(dadosTour.textContent);
-  const foto = palcoTour.querySelector(".tv-foto");
-  const fundo = palcoTour.querySelector(".tv-fundo");
-  const nome = palcoTour.querySelector("[data-tv-nome]");
-  const legenda = palcoTour.querySelector("[data-tv-legenda]");
-  const conta = palcoTour.querySelector("[data-tv-conta]");
-  const total = palcoTour.querySelector("[data-tv-total]");
-  const barra = palcoTour.querySelector("[data-tv-barra]");
-  const botoesAmbiente = Array.from(document.querySelectorAll(".tv-ambiente-botao"));
-  const botaoAntes = palcoTour.querySelector(".tv-antes");
-  const botaoDepois = palcoTour.querySelector(".tv-depois");
+if (video && botaoVideo) {
+  const icone = botaoVideo.querySelector("path");
+  const desenhar = () => {
+    const tocando = !video.paused && !video.ended;
+    botaoVideo.setAttribute("aria-label", tocando ? "Pausar o vídeo da chegada" : "Tocar o vídeo da chegada");
+    icone.setAttribute("d", tocando ? "M7 5h4v14H7zm6 0h4v14h-4z" : "M8 5.5v13l11-6.5z");
+  };
 
-  let ambienteAtual = 0;
-  let fotoAtual = 0;
-  let troca = 0;
-
-  function pintar() {
-    const ambiente = ambientes[ambienteAtual];
-    const item = ambiente.fotos[fotoAtual];
-    foto.classList.add("trocando");
-    window.clearTimeout(troca);
-    troca = window.setTimeout(() => {
-      const caminho = "assets/img/full/" + item.slug + ".webp";
-      foto.src = caminho;
-      foto.alt = item.alt;
-      if (fundo) fundo.style.backgroundImage = 'url("' + caminho + '")';
-      foto.classList.remove("trocando");
-    }, 140);
-    nome.textContent = ambiente.nome;
-    legenda.textContent = item.legenda;
-    conta.textContent = String(fotoAtual + 1);
-    total.textContent = String(ambiente.fotos.length);
-    barra.style.width = ((fotoAtual + 1) / ambiente.fotos.length) * 100 + "%";
-
-    botoesAmbiente.forEach((botao, i) => {
-      botao.classList.toggle("ativo", i === ambienteAtual);
-      botao.setAttribute("aria-current", i === ambienteAtual ? "true" : "false");
-    });
-
-    // já deixa a próxima foto baixando
-    const proxima = ambiente.fotos[fotoAtual + 1] || ambientes[(ambienteAtual + 1) % ambientes.length].fotos[0];
-    if (proxima) {
-      const pre = new Image();
-      pre.src = "assets/img/full/" + proxima.slug + ".webp";
-    }
-  }
-
-  function irPara(indiceAmbiente, indiceFoto) {
-    ambienteAtual = (indiceAmbiente + ambientes.length) % ambientes.length;
-    fotoAtual = Math.max(0, Math.min(indiceFoto, ambientes[ambienteAtual].fotos.length - 1));
-    pintar();
-  }
-
-  function proxima() {
-    const lista = ambientes[ambienteAtual].fotos;
-    if (fotoAtual + 1 < lista.length) irPara(ambienteAtual, fotoAtual + 1);
-    else irPara(ambienteAtual + 1, 0);
-  }
-
-  function anterior() {
-    if (fotoAtual > 0) irPara(ambienteAtual, fotoAtual - 1);
-    else {
-      const anteriorIndice = (ambienteAtual - 1 + ambientes.length) % ambientes.length;
-      irPara(anteriorIndice, ambientes[anteriorIndice].fotos.length - 1);
-    }
-  }
-
-  botoesAmbiente.forEach((botao) => {
-    botao.addEventListener("click", () => irPara(Number(botao.dataset.ambiente), 0));
+  botaoVideo.addEventListener("click", () => {
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
   });
-  botaoAntes.addEventListener("click", anterior);
-  botaoDepois.addEventListener("click", proxima);
+  video.addEventListener("play", desenhar);
+  video.addEventListener("pause", desenhar);
 
-  palcoTour.addEventListener("keydown", (evento) => {
-    if (evento.key === "ArrowRight") { evento.preventDefault(); proxima(); }
-    if (evento.key === "ArrowLeft") { evento.preventDefault(); anterior(); }
-  });
-
-  let toqueX = null;
-  palcoTour.addEventListener("touchstart", (evento) => {
-    toqueX = evento.changedTouches[0].clientX;
-  }, { passive: true });
-  palcoTour.addEventListener("touchend", (evento) => {
-    if (toqueX === null) return;
-    const delta = evento.changedTouches[0].clientX - toqueX;
-    toqueX = null;
-    if (Math.abs(delta) > 45) {
-      if (delta < 0) proxima();
-      else anterior();
-    }
-  });
-
-  pintar();
+  if ("IntersectionObserver" in window) {
+    const olhar = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      });
+    }, { threshold: 0.5 });
+    olhar.observe(video);
+  }
+  desenhar();
 }

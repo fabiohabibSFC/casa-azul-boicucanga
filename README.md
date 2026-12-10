@@ -14,13 +14,11 @@ O site repete as condições do anúncio: R$ 775 a diária (R$ 837 no fim de sem
 
 O endereço completo está publicado por decisão do proprietário. A página do Instagram ainda não entra no site porque a conta @casaazulboicucanga foi desativada pelo Meta e será recriada pelo celular.
 
-## Fotos novas e tour por ambientes (dezembro de 2026)
+## Fotos novas e vídeo da chegada (dezembro de 2026)
 
-O site foi refeito com o lote novo de fotos, tratadas para ficar ensolaradas por fora e fiéis por dentro, com a placa do carro borrada. As repetidas saíram: cada foto aparece uma vez só, e a galeria final ficou com 11 imagens, sem as paisagens que já abrem a seção Boiçucanga.
+As seis fotos de abertura são as tomadas largas e na vertical, feitas com a câmera aberta: casa e gramado, piscina entre as flores, varanda com a piscina ao fundo, sala, cozinha e deck. Elas ocupam uma grade 3 x 2 na proporção 3:4, sem corte nenhum, e viram coluna única no celular. O carrossel por ambientes saiu; no lugar ficou o vídeo da chegada, em `assets/video/chegada.mp4`, com a placa do carro borrada quadro a quadro (o script é `borrar-placa-video.py`) e play automático quando ele entra na tela.
 
-A seção "Tour pela casa" substitui o antigo "Por dentro". São seis ambientes — chegada, varanda, sala, cozinha, banheiros e quintal — com 15 fotos, setas, teclado, arrasto no celular e barra de progresso; os dados ficam no JSON `#tv-dados`, dentro do `index.html`. Fotos em pé ganham um fundo desfocado da própria imagem para não sobrar faixa preta. O gerador é `refazer-fotos-site.py`, o regravador das seções é `reconstruir-secoes.py`, ambos fora do repositório, em `/home/ubuntu/saida/scripts`.
-
-Fotos da praia e da vista aérea são do Wikimedia Commons, com crédito na página; a cachoeira e o pôr do sol agora são do acervo da casa. Um tour 360 de verdade depende de panoramas equirretangulares feitos no celular; quando chegarem, entram no mesmo palco.
+As fotos repetidas continuam fora: a galeria tem 14 imagens, e as paisagens que já abrem a seção Boiçucanga não se repetem ali. O gramado visto da cerca, que era a foto do quintal na abertura, foi para a galeria. Fotos da praia e da vista aérea são do Wikimedia Commons, com crédito na página; a cachoeira e o pôr do sol são do acervo da casa.
 
 ## Agenda
 
