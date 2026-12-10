@@ -3245,3 +3245,36 @@ html {
   .video-palco { padding: 0 14px; }
   .video-moldura video { height: min(70vh, 640px); }
 }
+
+/* Faixa de confiança na seção de contato (dezembro de 2026) */
+.selos-confianca {
+  list-style: none;
+  margin: 0 auto 26px;
+  padding: 22px 0 4px;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  border-top: 1px solid rgba(251, 248, 241, 0.16);
+  text-align: left;
+}
+.selos-confianca li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.selos-confianca strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--papel);
+  line-height: 1.25;
+}
+.selos-confianca span {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(251, 248, 241, 0.7);
+}
+@media (max-width: 720px) {
+  .selos-confianca { grid-template-columns: 1fr; gap: 16px; }
+}
