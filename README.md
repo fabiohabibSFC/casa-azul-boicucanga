@@ -14,6 +14,14 @@ O site repete as condições do anúncio: R$ 775 a diária (R$ 837 no fim de sem
 
 O endereço completo está publicado por decisão do proprietário. A página do Instagram ainda não entra no site porque a conta @casaazulboicucanga foi desativada pelo Meta e será recriada pelo celular.
 
+## Fotos novas e tour por ambientes (dezembro de 2026)
+
+O site foi refeito com o lote novo de fotos, tratadas para ficar ensolaradas por fora e fiéis por dentro, com a placa do carro borrada. As repetidas saíram: cada foto aparece uma vez só, e a galeria final ficou com 11 imagens, sem as paisagens que já abrem a seção Boiçucanga.
+
+A seção "Tour pela casa" substitui o antigo "Por dentro". São seis ambientes — chegada, varanda, sala, cozinha, banheiros e quintal — com 15 fotos, setas, teclado, arrasto no celular e barra de progresso; os dados ficam no JSON `#tv-dados`, dentro do `index.html`. Fotos em pé ganham um fundo desfocado da própria imagem para não sobrar faixa preta. O gerador é `refazer-fotos-site.py`, o regravador das seções é `reconstruir-secoes.py`, ambos fora do repositório, em `/home/ubuntu/saida/scripts`.
+
+Fotos da praia e da vista aérea são do Wikimedia Commons, com crédito na página; a cachoeira e o pôr do sol agora são do acervo da casa. Um tour 360 de verdade depende de panoramas equirretangulares feitos no celular; quando chegarem, entram no mesmo palco.
+
 ## Agenda
 
 A seção de agenda lê `assets/data/calendario.json`, desenha três meses e deixa o visitante marcar entrada e saída; o botão do Airbnb já sai com `check_in` e `check_out` na URL. Para atualizar, o caminho é: colar o link iCal do Airbnb em `assets/data/fontes.json`, registrar reservas fechadas por fora em `assets/data/bloqueios-olx.json` e rodar `python3 tools/atualizar-calendario.py`. O script soma as duas fontes, une períodos vizinhos e regrava o JSON; publicar o site depois disso deixa a agenda no ar atualizada.

@@ -1,38 +1,17 @@
 // Casa Azul em Boiçucanga — menu, galeria ampliada e revelações de rolagem.
 
 const fotos = [
-  { arquivo: "01-casa-fachada", legenda: "Fachada azul da casa, vista da Rua Guilherme dos Santos" },
-  { arquivo: "02-piscina-e-casa", legenda: "A piscina com a casa ao fundo" },
-  { arquivo: "03-fachada-gramado", legenda: "A churrasqueira coberta, no fundo do quintal" },
-  { arquivo: "04-piscina", legenda: "Piscina particular, sempre cuidada" },
-  { arquivo: "05-gramado-mato", legenda: "Gramado grande, cercado pela mata" },
-  { arquivo: "06-churrasqueira-gramado", legenda: "Gramado, estacionamento e a churrasqueira ao fundo" },
-  { arquivo: "07-varanda", legenda: "Varanda com rede" },
-  { arquivo: "08-sala", legenda: "Sala ampla com TV" },
-  { arquivo: "09-sala-jantar", legenda: "Mesa de jantar para o grupo inteiro" },
-  { arquivo: "10-cozinha", legenda: "Cozinha completa" },
-  { arquivo: "11-quarto-casal", legenda: "Suíte do casal" },
-  { arquivo: "12-quarto-duplo", legenda: "Quarto com duas camas de solteiro" },
-  { arquivo: "13-quarto-solteiro", legenda: "Suíte com cama de casal e cama extra" },
-  { arquivo: "14-quarto-extra", legenda: "Quarto solteiro" },
-  { arquivo: "15-banheiro-box", legenda: "Banheiro com box" },
-  { arquivo: "16-banheiro", legenda: "Um dos quatro banheiros" },
-  { arquivo: "17-praia", legenda: "Praia de Boiçucanga, vista do deck da orla" },
-  { arquivo: "18-cachoeira", legenda: "Cachoeira Samambaiaçu, no Ribeirão de Itu" },
-  { arquivo: "19-casa-noite", legenda: "A casa à noite" },
-  { arquivo: "20-boiçucanga-aerea", legenda: "Boiçucanga vista de cima, com a enseada em ferradura" },
-  { arquivo: "21-enseada", legenda: "A enseada de Boiçucanga e o litoral norte ao fundo" },
-  { arquivo: "22-por-do-sol", legenda: "O pôr do sol na praia de Boiçucanga" },
-  { arquivo: "31-sala-panorama", legenda: "Sala de estar e de jantar, vista do corredor" },
-  { arquivo: "32-sala-sofa", legenda: "Sala com o sofá em L e a mesa grande" },
-  { arquivo: "33-sala-janela", legenda: "Sala com a janela em arco e o sofá" },
-  { arquivo: "34-cozinha-ampla", legenda: "Cozinha ampla, com geladeira, fogão e armários" },
-  { arquivo: "35-hall-espelho", legenda: "Hall de entrada com a cômoda vermelha e o espelho" },
-  { arquivo: "36-quarto-azul", legenda: "Quarto com cama de casal e janela de madeira" },
-  { arquivo: "37-quarto-duas-camas", legenda: "Quarto com duas camas de solteiro" },
-  { arquivo: "38-banheiro-box-vidro", legenda: "Banheiro com box de vidro e vaso" },
-  { arquivo: "39-banheiro-maior", legenda: "O banheiro maior, no fim do corredor" },
-  { arquivo: "40-banheiro-pia", legenda: "Banheiro com pia e vaso" }
+  { arquivo: "gal-deck", legenda: "O deck lateral" },
+  { arquivo: "gal-casa-piscina", legenda: "Casa e piscina, de lado" },
+  { arquivo: "gal-piscina-2", legenda: "A piscina, do deck" },
+  { arquivo: "gal-janela-lateral", legenda: "A janela da parede lateral" },
+  { arquivo: "gal-cachoeira-banho", legenda: "A piscina natural, ao pé da queda" },
+  { arquivo: "gal-cachoeira-trilha", legenda: "A placa da trilha das cachoeiras" },
+  { arquivo: "gal-praia-canoa", legenda: "A praia, com a serra ao fundo" },
+  { arquivo: "gal-praia-serra", legenda: "A enseada e a serra" },
+  { arquivo: "gal-por-do-sol-pedras", legenda: "O sol caindo atrás das pedras" },
+  { arquivo: "19-casa-noite", legenda: "A casa no fim da tarde" },
+  { arquivo: "21-enseada", legenda: "A enseada, vista do alto" }
 ];
 
 const menuBotao = document.querySelector(".menu-botao");
@@ -435,4 +414,104 @@ if (areaMapa && window.L) {
   } else {
     montarMapa();
   }
+}
+
+// Tour por ambientes: cada cômodo com suas fotos, sem vídeo
+const dadosTour = document.getElementById("tv-dados");
+const palcoTour = document.querySelector("[data-tour]");
+
+if (dadosTour && palcoTour) {
+  const ambientes = JSON.parse(dadosTour.textContent);
+  const foto = palcoTour.querySelector(".tv-foto");
+  const fundo = palcoTour.querySelector(".tv-fundo");
+  const nome = palcoTour.querySelector("[data-tv-nome]");
+  const legenda = palcoTour.querySelector("[data-tv-legenda]");
+  const conta = palcoTour.querySelector("[data-tv-conta]");
+  const total = palcoTour.querySelector("[data-tv-total]");
+  const barra = palcoTour.querySelector("[data-tv-barra]");
+  const botoesAmbiente = Array.from(document.querySelectorAll(".tv-ambiente-botao"));
+  const botaoAntes = palcoTour.querySelector(".tv-antes");
+  const botaoDepois = palcoTour.querySelector(".tv-depois");
+
+  let ambienteAtual = 0;
+  let fotoAtual = 0;
+  let troca = 0;
+
+  function pintar() {
+    const ambiente = ambientes[ambienteAtual];
+    const item = ambiente.fotos[fotoAtual];
+    foto.classList.add("trocando");
+    window.clearTimeout(troca);
+    troca = window.setTimeout(() => {
+      const caminho = "assets/img/full/" + item.slug + ".webp";
+      foto.src = caminho;
+      foto.alt = item.alt;
+      if (fundo) fundo.style.backgroundImage = 'url("' + caminho + '")';
+      foto.classList.remove("trocando");
+    }, 140);
+    nome.textContent = ambiente.nome;
+    legenda.textContent = item.legenda;
+    conta.textContent = String(fotoAtual + 1);
+    total.textContent = String(ambiente.fotos.length);
+    barra.style.width = ((fotoAtual + 1) / ambiente.fotos.length) * 100 + "%";
+
+    botoesAmbiente.forEach((botao, i) => {
+      botao.classList.toggle("ativo", i === ambienteAtual);
+      botao.setAttribute("aria-current", i === ambienteAtual ? "true" : "false");
+    });
+
+    // já deixa a próxima foto baixando
+    const proxima = ambiente.fotos[fotoAtual + 1] || ambientes[(ambienteAtual + 1) % ambientes.length].fotos[0];
+    if (proxima) {
+      const pre = new Image();
+      pre.src = "assets/img/full/" + proxima.slug + ".webp";
+    }
+  }
+
+  function irPara(indiceAmbiente, indiceFoto) {
+    ambienteAtual = (indiceAmbiente + ambientes.length) % ambientes.length;
+    fotoAtual = Math.max(0, Math.min(indiceFoto, ambientes[ambienteAtual].fotos.length - 1));
+    pintar();
+  }
+
+  function proxima() {
+    const lista = ambientes[ambienteAtual].fotos;
+    if (fotoAtual + 1 < lista.length) irPara(ambienteAtual, fotoAtual + 1);
+    else irPara(ambienteAtual + 1, 0);
+  }
+
+  function anterior() {
+    if (fotoAtual > 0) irPara(ambienteAtual, fotoAtual - 1);
+    else {
+      const anteriorIndice = (ambienteAtual - 1 + ambientes.length) % ambientes.length;
+      irPara(anteriorIndice, ambientes[anteriorIndice].fotos.length - 1);
+    }
+  }
+
+  botoesAmbiente.forEach((botao) => {
+    botao.addEventListener("click", () => irPara(Number(botao.dataset.ambiente), 0));
+  });
+  botaoAntes.addEventListener("click", anterior);
+  botaoDepois.addEventListener("click", proxima);
+
+  palcoTour.addEventListener("keydown", (evento) => {
+    if (evento.key === "ArrowRight") { evento.preventDefault(); proxima(); }
+    if (evento.key === "ArrowLeft") { evento.preventDefault(); anterior(); }
+  });
+
+  let toqueX = null;
+  palcoTour.addEventListener("touchstart", (evento) => {
+    toqueX = evento.changedTouches[0].clientX;
+  }, { passive: true });
+  palcoTour.addEventListener("touchend", (evento) => {
+    if (toqueX === null) return;
+    const delta = evento.changedTouches[0].clientX - toqueX;
+    toqueX = null;
+    if (Math.abs(delta) > 45) {
+      if (delta < 0) proxima();
+      else anterior();
+    }
+  });
+
+  pintar();
 }
