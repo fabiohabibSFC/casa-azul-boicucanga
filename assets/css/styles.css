@@ -3278,3 +3278,48 @@ html {
 @media (max-width: 720px) {
   .selos-confianca { grid-template-columns: 1fr; gap: 16px; }
 }
+
+/* ---------- Jardim e detalhes ---------- */
+.detalhes .secao-cabecalho { max-width: 760px; }
+.detalhes .secao-linha {
+  margin: 14px 0 0;
+  color: var(--texto-suave);
+  line-height: 1.65;
+}
+.detalhes-grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.detalhes-grade figure {
+  margin: 0;
+  position: relative;
+  border-radius: var(--raio-grande);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+.detalhes-grade img {
+  display: block;
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.detalhes-grade figure:hover img { transform: scale(1.04); }
+.detalhes-grade figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 14px 12px;
+  font-size: 0.85rem;
+  color: var(--papel);
+  background: linear-gradient(to top, rgba(8, 19, 29, 0.85), rgba(8, 19, 29, 0));
+}
+@media (max-width: 960px) {
+  .detalhes-grade { grid-template-columns: repeat(2, 1fr); }
+  .detalhes-grade img { height: 300px; }
+}
+@media (max-width: 720px) {
+  .detalhes-grade img { height: 230px; }
+}
